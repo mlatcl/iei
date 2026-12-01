@@ -41,7 +41,10 @@ parked:
     likely_home: "one-slide name in Week 7 or 8 close if clock allows; else notes"
   - id: schottky
     from_week: 3
-    likely_home: "dropped from live spine — notes / optional named callback"
+    likely_home: "Week 8 continuous notes (the-inaccessible-game.md emergent thermo); not on live spine 1 Dec"
+  - id: week8-emergent-gibbs
+    from_week: 8
+    likely_home: "notes-only in the-inaccessible-game.md — entropy time / K=βM named but not walked 1 Dec"
   - id: finite-time
     from_week: 3
     likely_home: "dropped — thermodynamic length is not in the module"

@@ -13,14 +13,15 @@ abstract: >
   geometry, and the natural gradient of entropy — we ask what
   mathematical structure is forced on a self-governing system that
   cannot appeal to external arbitration (the no-barber principle).
-  Information isolation ($I + H = C$) and constrained entropy ascent
-  yield a GENERIC-like split into dissipative and reversible dynamics;
-  the classical origin obstruction ($I = C$ with $H = 0$) forces a move
-  to noncommutative probability, von Neumann entropy, and the matrix
-  exponential family, from which entropy time, Schottky stalls, and
-  conserved Gibbs Hamiltonians ($K = \beta M$, obeying Clausius's
-  $\mathrm{d}S = \mathrm{d}Q/T$) emerge. Course close: entropy forbids;
-  probability prescribes. Post-quiz material is not examined.
+  Lawvere diagonalisation and the Baez–Fritz–Leinster information-loss
+  axioms motivate information isolation ($I + H = C$) and constrained
+  entropy ascent; a GENERIC-like split into dissipative and reversible
+  dynamics appears on linearisation; the classical origin obstruction
+  ($I = C$ with $H = 0$) forces a move to noncommutative probability,
+  von Neumann entropy, and the matrix exponential family. Entropy time
+  and emergent Gibbs Hamiltonians remain ongoing work in the notes.
+  Course close: entropy forbids; probability prescribes. Post-quiz
+  material is not examined.
 author:
 - given: Neil D.
   family: Lawrence
@@ -57,15 +58,15 @@ reading:
     required: false
 ---
 
-\notes{Worksheet 4 is due at the start of this session (before Quiz 4). Quiz 4 occupies the first ten minutes and examines Weeks 6--7 as delivered. Everything after the quiz is unassessed: rather than introducing new examinable material, we take the machinery built across Weeks 1--7 and follow it into active research on self-governing systems — *The Inaccessible Game* — before closing the course.}
+\notes{Worksheet 4 is due at the start of this session (before Quiz 4). Quiz 4 occupies the opening block and examines Weeks 6--7: Fisher versus Shannon $H$; Good Regulator overview and goal measure; Shannon capacity and DPI; Landauer / bandwidth. Everything after the quiz is unassessed: rather than introducing new examinable material, we take the machinery built across Weeks 1--7 and follow it into active research on self-governing systems — *The Inaccessible Game* — before closing the course. The live spine after the quiz is no-barber / Lawvere, Baez information-loss axioms, information isolation and $I+H=C$, constrained entropy ascent with Fisher geometry, the classical origin obstruction, and the move to von Neumann / matrix exponential family. Schottky stalls and conserved Gibbs Hamiltonians stay in the notes as ongoing work.}
 
 \subsection{This Session}
 
 \slidesincremental{
 * Quiz 4 (ten minutes); Worksheet 4 in
 * Unassessed research lecture: *The Inaccessible Game*
-* No-barber principle $\to$ information isolation ($I + H = C$)
-* Constrained entropy ascent $\to$ classical origin obstruction $\to$ von Neumann entropy
+* No-barber / Lawvere $\to$ Baez axioms $\to$ information isolation ($I + H = C$)
+* Constrained entropy ascent $\to$ classical origin obstruction $\to$ von Neumann
 * Course close: entropy forbids; probability prescribes
 }
 
@@ -73,7 +74,15 @@ reading:
 \sessionlength{110}
 
 \notes{
-\timeplan
+**Time plan.** The slot is 10:05--11:55 (110 minutes, not 120). Post-quiz material is not examined.
+
+| Clock | Block |
+|------:|-------|
+| 10:05--10:15 | Quiz 4 (paper); collect Worksheet 4 |
+| 10:15--10:50 | No-barber, Lawvere, Baez axioms, information isolation ($I+H=C$) |
+| 10:50--11:00 | Break |
+| 11:00--11:45 | Constrained ascent, GENERIC-like split, origin obstruction, von Neumann / matrix exp family |
+| 11:45--11:55 | Course close; Week 1 answer |
 }
 
 \classtimertitled{10:05}{Quiz 4}
@@ -82,7 +91,7 @@ reading:
 
 \blocktime{10}{Quiz 4 (paper); collect Worksheet 4}
 
-\notes{Ten questions on Weeks 6--7 as delivered: Fisher $I(\theta)$ versus Shannon $H$ (Week 6); GRT overview ($D,S,A,Z$; $\min H(Z)$; $H(A\mid S)=0$ with both caveats); goal measure / $r=-\ln(\mathrm{d}\nu/\mathrm{d}\lambda)$; Shannon $R\le C$ and DPI statement/moral; plus Landauer / bandwidth tools for LO13. Post-quiz material today is not examined.}
+\notes{Ten questions on Weeks 6--7: Fisher $I(\theta)$ versus Shannon $H$ (Week 6); GRT overview ($D,S,A,Z$; $\min H(Z)$; $H(A\mid S)=0$ with both caveats); goal measure / $r=-\ln(\mathrm{d}\nu/\mathrm{d}\lambda)$; Shannon $R\le C$ and DPI statement/moral; plus Landauer / bandwidth tools for LO13. Single-answer multiple choice. Post-quiz material today is not examined.}
 
 \slidesincremental{
 * Paper; no notes, no network, no LLMs
@@ -191,42 +200,17 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 
 \include{_information-game/includes/entropy-time.md}
 
-\subsection{Emergent Thermodynamics: Schottky Stalls and Conserved Gibbs Hamiltonians}
+\notes{**Emergent thermodynamics: Schottky stalls and conserved Gibbs Hamiltonians** (continuous reading / ongoing work). The inaccessible game has no Hamiltonian, no temperature, and no heat in its axioms. An externally imposed Hamiltonian would breach the no-barber principle. Instead, in ongoing work on the plateau regime, we ask two questions: *where does the game spend its internal time*, and *can a conserved Hamiltonian and thermodynamic relations emerge from the dynamics itself?*
 
-\notes{The inaccessible game has no Hamiltonian, no temperature, and no heat in its axioms. An externally imposed Hamiltonian would breach the no-barber principle. Instead, in ongoing work on the plateau regime, we ask two questions: *where does the game spend its internal time*, and *can a conserved Hamiltonian and thermodynamic relations emerge from the dynamics itself?*}
-
-\slides{
-* No imposed Hamiltonian, temperature, or heat
-* Two questions:
-  * Where does the game spend its internal time?
-  * Can a conserved Hamiltonian and Clausius thermodynamics emerge?
-*(Work in progress)*
-}
-
-\newslide{A Stall Is Forced}
-
-\notes{The argument needs no temperature, heat, or Hamiltonian. Take the joint entropy $S$ along a monotone scale coordinate $\lambda$, whose logarithm measures how large the modular scale has grown. Along the flow $S$ is bounded: it lies between $S_{\min}$ and $S_{\max}$, and it reaches both bounds at the two ends of an unbounded $\lambda$-axis. So $S$ rises from one bound to the other by a fixed, finite amount, over an infinite range.
+The argument needs no temperature, heat, or Hamiltonian. Take the joint entropy $S$ along a monotone scale coordinate $\lambda$, whose logarithm measures how large the modular scale has grown. Along the flow $S$ is bounded: it lies between $S_{\min}$ and $S_{\max}$, and it reaches both bounds at the two ends of an unbounded $\lambda$-axis. So $S$ rises from one bound to the other by a fixed, finite amount, over an infinite range.
 
 Let $C = \mathrm{d}S/\mathrm{d}\lambda \ge 0$ be the uptake rate. Its total area is $\int C\,\mathrm{d}\lambda = \Delta S < \infty$, and $C$ vanishes at both ends. A non-negative function with finite area that vanishes at both ends cannot be flat everywhere. It must rise to a hump, and the hump is where the entropy is paid out.
 
 Time is metered by entropy, $\mathrm{d}t = \mathrm{d}S/\sigma$, so $\mathrm{d}t/\mathrm{d}\lambda = C/\sigma$. Equal steps in $\lambda$ therefore cost most of the game's time at the hump. The flow lingers there, and we call that lingering a **Fisher plateau**.
 
-The thermodynamic Hamiltonian paper gives the same argument with $\lambda = \log T$ and $C$ as a heat capacity. This is Schottky's anomaly, and we do not need that reading here. On the isotropic ray, the game's origin smoothed globally, the hump can be computed exactly. As system size $L$ grows, it sharpens into one collective transition that takes the majority of the internal time.}
+The thermodynamic Hamiltonian paper gives the same argument with $\lambda = \log T$ and $C$ as a heat capacity. This is Schottky's anomaly, and we do not need that reading here. On the isotropic ray, the game's origin smoothed globally, the hump can be computed exactly. As system size $L$ grows, it sharpens into one collective transition that takes the majority of the internal time.
 
-\slides{
-* Entropy $S$ is bounded and climbs from its minimum to its maximum along an unbounded scale $\lambda$
-* Uptake rate $C = \mathrm{d}S/\mathrm{d}\lambda \ge 0$ has finite total area and vanishes at both ends
-* A non-negative function like that must have a **hump**
-* Time is metered by entropy: $\mathrm{d}t/\mathrm{d}\lambda \propto C$
-* The flow dwells at the hump: a **Fisher plateau**
-* Isotropic ray: exact hump, sharpening into one collective transition as $L$ grows
-}
-
-\speakernotes{Draw the S-curve rising from $S_{\min}$ to $S_{\max}$. Beneath it, draw its slope: a single bump. The bump must exist because the area under the slope is fixed and the slope is zero at both ends. Schottky's name is historical; the heat-capacity reading is one special case, and we do not need it.}
-
-\newslide{Conserved Gibbs Hamiltonians and Clausius}
-
-\notes{The isotropic ray is one ray of an exact **Bell-diagonal moduli space** of the full nonlinear flow. Once a faithful ray is entered, its projective spectral shape is conserved, and the modular generator factorises as
+The isotropic ray is one ray of an exact **Bell-diagonal moduli space** of the full nonlinear flow. Once a faithful ray is entered, its projective spectral shape is conserved, and the modular generator factorises as
 $$
 K(t) = \beta(t) M,
 $$
@@ -238,17 +222,6 @@ obeying the **Clausius relation** $\mathrm{d}S = \mathrm{d}Q / T$ exactly, with 
 
 Crucially, $M$ is a *Gibbs-state* Hamiltonian rather than a mechanical one: along an invariant ray $[M, \rho] = 0$, so the state evolves by changing spectral weights in a fixed eigenframe rather than by unitary rotation. Thermodynamic structure emerges *prior* to mechanical Hamiltonian evolution — leaving both the selection of the ray from the origin and the emergence of a mechanical role for $M$ as open questions.}
 
-\slides{
-* Bell-diagonal moduli space: $K(t) = \beta(t) M$ with $M$ conserved
-* Emergent Gibbs state and Clausius relation (Weeks 1--3):
-$$
-\rho(t) = \frac{e^{-\beta M}}{\operatorname{tr}(e^{-\beta M})}, \quad T = \frac{1}{\beta}, \quad \mathrm{d}Q = \mathrm{d}\langle M\rangle, \quad \mathrm{d}S = \frac{\mathrm{d}Q}{T}
-$$
-* Open question: $[M, \rho] = 0$ — thermodynamic structure emerges *before* mechanical evolution
-}
-
-\speakernotes{Nice full-circle callback to Weeks 1--3: Gibbs--Boltzmann and Clausius $\mathrm{d}S = \mathrm{d}Q/T$ emerge internally on the conserved moduli space. Be clear about the honest open question: $M$ is a Gibbs-state Hamiltonian, not yet a mechanical generator of unitary rotation.}
-
 \subsection{Conclusions}
 
 \notes{We began with a tautology — self-governing systems cannot refer to external arbitration — and asked what mathematical structure it forces. Applying the no-barber principle to the information-theoretic machinery of this course yields a surprisingly tight set of conclusions:
@@ -256,16 +229,16 @@ $$
 - **No-barber principle.** Formalised through @Baez-characterisation11 and @Parzygnat-functorial22, internal adjudicability prohibits outcome spaces, Hamiltonians, clocks, and external observers from appearing as primitives [@Lawrence-nobarber26].
 - **Information isolation.** Conserving the marginal entropy sum $\sum_i h_i = C$ produces the trade-off $I + H = C$, turning dynamics into the relaxation of multi-information into joint entropy.
 - **Axiomatic selection.** Requiring a pure-state LME origin ($I = C, H = 0$) with positive marginal entropies is impossible under classical Shannon entropy [@Lawrence-origin26], forcing the move to von Neumann entropy and noncommutative probability.
-- **Emergent thermodynamics.** Without a clock, temperature, or Hamiltonian in the axioms, entropy time provides an internal clock; Schottky-like entropy uptake produces a *Fisher plateau* where the system spends its internal lifetime; and on the Bell-diagonal moduli space the modular generator factorises as $K(t) = \beta(t) M$, recovering Gibbs states and the Clausius relation $\mathrm{d}S = \mathrm{d}Q/T$ prior to mechanical unitary evolution.
+- **Emergent thermodynamics (ongoing).** Without a clock, temperature, or Hamiltonian in the axioms, entropy time provides an internal clock; Schottky-like entropy uptake produces a *Fisher plateau*; and on the Bell-diagonal moduli space the modular generator may factorise as $K(t) = \beta(t) M$, recovering Gibbs states and Clausius $\mathrm{d}S = \mathrm{d}Q/T$ prior to mechanical unitary evolution. That third paper is still in flight; the live close of the lecture is the origin obstruction and the move to von Neumann entropy.
 
-These three preprints are active work in progress. The open question they leave us with is whether quantum-mechanical structure — density matrices, von Neumann entropy, unitary evolution, Gibbs states — is, within the assumptions of the no-barber programme, the unique internally consistent language for a self-governing system.}
+These preprints are active work in progress. The open question they leave us with is whether quantum-mechanical structure — density matrices, von Neumann entropy, unitary evolution, Gibbs states — is, within the assumptions of the no-barber programme, the unique internally consistent language for a self-governing system.}
 
 \slides{* No-barber principle
 * Information isolation ($I + H = C$)
 * Classical origin obstruction $\to$ von Neumann entropy
-* Schottky stalls, Fisher plateau, and conserved Gibbs Hamiltonians}
+* Entropy time and emergent Hamiltonian (ongoing)}
 
-\speakernotes{Summarise the three papers (framework/GENERIC, origin/quantum necessity, Hamiltonian emergence) as work in progress — the point is that the tautology has mathematical teeth, and it uses the exact exponential-family and Fisher machinery from Weeks 5--6.}
+\speakernotes{Summarise framework/GENERIC and origin/quantum necessity as the live arc; Hamiltonian emergence as work in progress. Do not open Schottky / $K=\beta M$ live unless the origin + Bell + matrix-exp-family close still has clock — the continuous notes hold that reading. The point is that the tautology has mathematical teeth, and it uses the exact exponential-family and Fisher machinery from Weeks 5--6.}
 
 \subsection{After This Lecture}
 
@@ -279,6 +252,23 @@ Looking back to Week 1: we opened with perpetual motion, human bandwidth, and th
 * No further assessed work; feedback within 21 days
 * The Week 1 question should now have a precise answer
 * Entropy forbids; probability prescribes
+}
+
+\notes{**Delivery note (1 December 2026).** Clocks from the Whisper SRT of the Panopto recording (recording 00:00 is about 10:00; last cue about 02:00). Opening from about 00:03; Quiz 4 quiet from about 00:06 to 00:40 (thank-you spam in the SRT; Worksheet 4 collection not audible). Usable continuous speech resumes about 00:40, already mid-Lawvere Five-Move Recipe — the Munchkin / tautology / no-barber title lead-in is not recoverable in the capture. Order as spoken: Lawvere / barber (self-application and negation; block copying; linear logic and no-cloning; quantum substrate as a selection principle that is neither necessary nor sufficient); break; Hofstadter / Lawvere character Q\&A; Baez–Fritz–Leinster information-loss axioms (FinProb caveat; Shannon as an entropy *difference*); inaccessible-game setup and information isolation (Schrödinger-cat box; $\sum_i h_i = C$); classical observer diagrams and Tina's marginal-versus-joint question; multi-information and $I+H=C$; entropy ladder; axiomatically distinguished MaxEnt production; Fisher / natural gradient $\nabla^{\mathrm{nat}}H=-\theta$; constrained Lagrange ascent on the marginals; GENERIC-like symmetric/antisymmetric split (no symplectic proof claimed); classical origin obstruction via non-negative conditional entropy; Bell-state negative conditional entropy and noncommutative probability; rushed matrix exponential family / BKM / density-matrix faithfulness. Entropy time and an emergent Hamiltonian were named as unfinished work. Schottky stalls, conserved Gibbs Hamiltonians ($K=\beta M$), and the Week 1 slogan close were not walked; the spoken close was thanks and a research-indulgence aside.
+
+| Clock | Block |
+|------:|-------|
+| 00:00--00:03 | Pre-lecture; ASR loops |
+| 00:03--00:06 | Last lecture of the course; Quiz 4 is single-answer MCQ; timer |
+| 00:06--00:40 | Quiz 4 quiet (SRT thank-you spam) |
+| 00:40--00:55 | Lawvere / barber / block copying / linear logic / no-cloning |
+| 00:55--01:01 | Break |
+| 01:01--01:04 | Q\&A (Hofstadter; Lawvere; link to information theory) |
+| 01:04--01:09 | Baez–Fritz–Leinster axioms |
+| 01:09--01:28 | Inaccessible game; isolation; $I+H=C$; entropy ladder |
+| 01:28--01:48 | Axiomatically distinguished ascent; Fisher; constrained dynamics; GENERIC-like split |
+| 01:48--01:58 | Origin obstruction; Bell; matrix exponential family |
+| 01:58--02:00 | Entropy time / emergent Hamiltonian named; thanks |
 }
 
 \reading
