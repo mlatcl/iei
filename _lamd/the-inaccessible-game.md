@@ -76,6 +76,8 @@ reading:
 \timeplan
 }
 
+\classtimertitled{10:05}{Quiz 4}
+
 \subsection{Quiz 4}
 
 \blocktime{10}{Quiz 4 (paper); collect Worksheet 4}
