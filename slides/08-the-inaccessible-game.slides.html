@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="dcterms.date" content="2026-12-01">
+  <title>The Inaccessible Game</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@3.9.2/css/reveal.css">
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+      /* scrollable slides: start content at top, left-align text */
+      .reveal section.scrollable {
+          overflow-y: auto !important;
+          height: 100% !important;
+          top: 0 !important;
+          text-align: left;
+      }
+      .reveal section.scrollable > h2:first-child,
+      .reveal section.scrollable > h2.scrollable:first-child {
+          margin-top: 0.2em;
+      }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@3.9.2/css/theme/white.css" id="theme">
+  <link rel="stylesheet" href="mlatcl.css"/>
+  <link rel="stylesheet" href="slide-fonts.css"/>
+  <link rel="stylesheet" href="slide-fontsize-xs.css"/>
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement( 'link' );
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = window.location.search.match( /print-pdf/gi ) ? 'https://unpkg.com/reveal.js@3.9.2/css/print/pdf.css' : 'https://unpkg.com/reveal.js@3.9.2/css/print/paper.css';
+    document.getElementsByTagName( 'head' )[0].appendChild( link );
+  </script>
+  <!--[if lt IE 9]>
+  <script src="https://unpkg.com/reveal.js@3.9.2/lib/js/html5shiv.js"></script>
+  <![endif]-->
+   <!-- Mermaid -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_SVG" type="text/javascript"></script>
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+    TeX: {
+         extensions: ["color.js"]
+      }
+    });
+  </script>
+  <script src="https://inverseprobability.com/assets/js/figure-animate.js"></script>
+  <script>
+  /* Map range slider values (min..max, often 0-based in LaMD content) to the
+     1-based frame index expected by figure-animate.js showDivs(). */
+  function lamdFrameIndex(group) {
+    var range = document.getElementById("range-" + group);
+    var val = parseInt(range.value, 10);
+    var min = parseInt(range.min, 10);
+    return val - min + 1;
+  }
+  function lamdSetDivs(group) {
+    if (typeof showDivs !== "function") return;
+    slideIndex = lamdFrameIndex(group);
+    showDivs(slideIndex, group);
+  }
+  function lamdPlusDivs(n, group) {
+    if (typeof showDivs !== "function") return;
+    var range = document.getElementById("range-" + group);
+    var min = parseInt(range.min, 10);
+    var max = parseInt(range.max, 10);
+    var val = parseInt(range.value, 10) + n;
+    if (val < min) val = max;
+    if (val > max) val = min;
+    range.value = val;
+    range.setAttribute("aria-valuenow", val);
+    slideIndex = val - min + 1;
+    showDivs(slideIndex, group);
+  }
+  </script>
+  <script>
+  /* Theme chrome (logos) sits on Reveal's full-viewport .slide-background,
+     which does not receive the deck transform. Sync --slide-scale so CSS can
+     size that chrome with the slides (see ai-cam.css / mlatcl.css / trent.css). */
+  (function () {
+    var bound = false;
+    function syncSlideScale() {
+      if (typeof Reveal === "undefined" || typeof Reveal.getScale !== "function") return false;
+      try {
+        var s = Reveal.getScale();
+        if (!s || !isFinite(s)) return false;
+        document.documentElement.style.setProperty("--slide-scale", String(s));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function bind() {
+      if (bound) return typeof Reveal !== "undefined";
+      if (typeof Reveal === "undefined" || typeof Reveal.addEventListener !== "function") return false;
+      Reveal.addEventListener("ready", syncSlideScale);
+      window.addEventListener("resize", function () {
+        setTimeout(syncSlideScale, 0);
+        setTimeout(syncSlideScale, 50);
+      });
+      bound = true;
+      return true;
+    }
+    var n = 0;
+    var t = setInterval(function () {
+      bind();
+      /* Keep polling until getScale() works — Reveal exists before initialize. */
+      if (syncSlideScale() || ++n > 200) clearInterval(t);
+    }, 50);
+  })();
+  </script>
+      
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">The Inaccessible Game</h1>
+  <p class="author" style="text-align:center"><a href="http://inverseprobability.com">Neil
+D. Lawrence</a></p>
+  <p class="date" style="text-align:center"><time>2026-12-01</time></p>
+  <p class="venue" style="text-align:center">FW26, William Gates
+Building</p>
+</section>
+
+<section class="slide level2">
+
+<!-- CIP-0012 Track A: no-op outside HTML (overridden in talk-macros-html.gpp). -->
+<!-- Class-test timer: no-op outside slides HTML (overridden in talk-macros-slides-html.gpp). -->
+<!-- CIP-0016: mdpp expands \diagramcredit before gpp; leftover calls are empty. -->
+<!-- Do not edit this file locally. -->
+<!---->
+<!-- CIP-0012 Track A: content script load. Once-guard with alphanumeric
+     names stays in the surrounding ifndef wrapper (GPP ifndef limitation). -->
+<!-- Do not edit this file locally. -->
+<!-- The last names to be defined. Should be defined entirely in terms of macros from above-->
+</section>
+<section id="this-session" class="slide level2">
+<h2>This Session</h2>
+<div>
+<ul>
+<li class="fragment">Quiz 4 (ten minutes); Worksheet 4 in</li>
+<li class="fragment">Unassessed research lecture: <em>The Inaccessible
+Game</em></li>
+<li class="fragment">No-barber principle <span
+class="math inline">\(\to\)</span> information isolation (<span
+class="math inline">\(I + H = C\)</span>)</li>
+<li class="fragment">Constrained entropy ascent <span
+class="math inline">\(\to\)</span> classical origin obstruction <span
+class="math inline">\(\to\)</span> von Neumann entropy</li>
+<li class="fragment">Course close: entropy forbids; probability
+prescribes</li>
+</ul>
+</div>
+</section>
+<section id="quiz-4" class="slide level2">
+<h2>Quiz 4</h2>
+<div>
+<ul>
+<li class="fragment">Paper; no notes, no network, no LLMs</li>
+<li class="fragment">Ten minutes</li>
+<li class="fragment">Worksheet 4 in as you sit</li>
+</ul>
+</div>
+<!--setupplotcode{import seaborn as sns
+sns.set_style('darkgrid')
+sns.set_context('paper')
+sns.set_palette('colorblind')}-->
+</section>
+<section id="from-the-course-to-active-research" class="slide level2">
+<h2>From the Course to Active Research</h2>
+<aside class="notes">
+Frame the transition clearly: everything from here on is unassessed. We
+are taking the exact objects from Weeks 2–7 — Shannon entropy, KL/MI,
+exponential families, Fisher <span class="math inline">\(G\)</span>, and
+<span class="math inline">\(\nabla^{\mathrm{nat}} H =
+-\boldsymbol{\theta}\)</span> — and seeing what happens when you demand
+that a physical or informational system be self-governing.
+</aside>
+</section>
+<section id="the-munchkin-provision" class="slide level2">
+<h2>The Munchkin Provision</h2>
+<aside class="notes">
+So there’s a board game called Munchkin — it’s a card game I used to
+play with my kids. You have cards that battle each other. The
+interesting thing about this game is that it explicitly says in the
+rules that the rules can be inconsistent. There’s a set of written
+rules, and then there are cards which have different rules on them.
+</aside>
+<div class="figure">
+<div id="munchkin-game-cover-figure" class="figure-frame">
+<div class="centered" style="">
+<img class="" src="https://mlatcl.github.io/iei/slides/diagrams/information-game/Munchkin_game_cover.jpg" width="35%" height="auto" align="center" style="background:none; border:none; box-shadow:none; display:block; margin-left:auto; margin-right:auto;vertical-align:middle">
+</div>
+</div>
+</div>
+<aside class="notes">
+The Munchkin card came has both cards and rules. The game explicitly
+acknowledges that this can lead to inconsistencies which should be
+resolved by the game owner.
+</aside>
+</section>
+<section id="munchkin-card-game" class="slide level2">
+<h2>Munchkin Card Game</h2>
+<aside class="notes">
+And it says: if the rules are inconsistent, any other dispute should be
+settled by loud arguments, with the owner of the game having the last
+word. And it occurs to me that the Munchkin provision is a property of
+almost every game or activity we engage in — there has to be an
+arbitrator to settle how the rules go. But you can reverse that and say:
+a self-governing system cannot refer to external arbitration. That’s a
+tautology. If you want a self-governing system, it can’t ask the owner
+of the game what to do next. And the interesting thing I want to explore
+today is whether there’s anything interesting in that tautology that we
+can use to say something about self-governing systems.
+</aside>
+<p>Rules may be inconsistent … so …</p>
+<blockquote>
+<p>Any other disputes should be settled by loud arguments, with the
+owner of the game having the last word.</p>
+<p>Munckin Rules <span class="citation"
+data-cites="Jackson-munchkin01">(Jackson, 2001)</span></p>
+</blockquote>
+</section>
+<section id="a-tautology" class="slide level2">
+<h2>A Tautology</h2>
+<blockquote>
+<p>Self-governing systems cannot refer to external arbitration.</p>
+</blockquote>
+<aside class="notes">
+A rule of physics cannot pause and check VAR — an external decision made
+outside the game. A self-sustaining dynamical system has to be
+self-adjudicating. Let’s see what mathematical teeth this tautology has.
+</aside>
+</section>
+<section id="the-no-barber-principle" class="slide level2">
+<h2>The No-Barber Principle</h2>
+<aside class="notes">
+So I’ve got three papers in this series so far, and the third paper is
+actually about this. It talks about what I call the no-barber principle,
+which is inspired by Russell’s paradox — the idea that the barber shaves
+everyone in the village apart from those who shave themselves, followed
+by the question: does the barber shave themselves? In set theory it’s a
+question around the set of all sets that don’t belong to themselves.
+This leads to what one would call impredicative circularity. If the
+barber does shave themselves, then the rules say they don’t; if they
+don’t, the rules say they do.
+</aside>
+<p><strong>Russell’s Barber Paradox:</strong></p>
+<ul>
+<li><em>Barber shaves all who don’t shave themselves</em></li>
+</ul>
+<p>Does the barber shave themselves?</p>
+<ul>
+<li><strong>Paradox:</strong> Definition includes itself in scope</li>
+</ul>
+</section>
+<section id="no-external-adjudicators" class="slide level2">
+<h2>No External Adjudicators</h2>
+<p><strong>Forbidden:</strong></p>
+<ul>
+<li>External observer</li>
+<li>Pre-specified outcome space/Hamiltonian</li>
+<li>Privileged decomposition</li>
+<li>External time parameter</li>
+</ul>
+<p><em>No appeal to structure outside the game</em></p>
+<aside class="notes">
+That’s the sort of thing we want to forbid. And that’s what motivates
+the no-barber principle. The no-barber principle basically says we want
+to be in a situation where there are no external adjudicators. That
+means no external observer, no predefined outcome space, no external
+time parameter, and no privileged decomposition in the game. Nothing
+dictated from outside. And I’ll give you a very disconnected sense of
+how this manifests. Imagine if you had an external time parameter in the
+game, and as part of that game an entity’s time parameter was
+manipulated so it could move in time. A time travel paradox has the same
+impredicative circularity feel as Russell’s paradox — went back in time,
+met your mother, do you continue to exist? And that seems to come from
+someone outside the system playing with the time. If something emerged
+consistently inside the system, that shouldn’t be able to happen. So the
+idea is to create a game where you’re not appealing to any structure
+outside the game.
+</aside>
+</section>
+<section id="baez-fritz-leinster-characterization-of-information-loss"
+class="slide level2">
+<h2>Baez-Fritz-Leinster Characterization of Information Loss</h2>
+<aside class="notes">
+The key thing I need if I want to avoid external structure is a
+mechanism for representing information loss. And the thing I reached for
+is this paper by Baez, Fritz, and Leinster from 2011. It’s an applied
+category theory paper.
+</aside>
+<p><strong><span class="citation"
+data-cites="Baez-characterisation11">Baez et al.
+(2011)</span>:</strong></p>
+<ul>
+<li>Entropy from category theory</li>
+<li>Three axioms uniquely determine information loss</li>
+<li>No probability needed initially</li>
+</ul>
+</section>
+<section id="the-three-axioms" class="slide level2">
+<h2>The Three Axioms</h2>
+<aside class="notes">
+What they show is that from three axioms — functoriality (information
+loss adds when you compose processes)
+</aside>
+<p><span class="math display">\[F(f \circ g) = F(f) + F(g)\]</span></p>
+<ul>
+<li>Information loss is additive</li>
+<li>Compose processes → add losses</li>
+</ul>
+</section>
+<section id="convex-linearity" class="slide level2">
+<h2>Convex Linearity</h2>
+<aside class="notes">
+Convex linearity (if you choose between two processes with probability
+lambda, the information loss is the weighted sum)
+</aside>
+<p><span class="math display">\[F(\lambda f \oplus (1-\lambda)g) =
+\lambda F(f) + (1-\lambda)F(g)\]</span></p>
+<ul>
+<li>Probabilistic mixture of processes</li>
+<li>Linear in probability weights</li>
+</ul>
+</section>
+<section id="continuity" class="slide level2">
+<h2>Continuity</h2>
+<aside class="notes">
+And continuity — from those three axioms alone, the unique form for
+information loss is the Shannon entropy difference, scaled by some
+factor.
+</aside>
+<ul>
+<li>Small change in process</li>
+<li>Small change in information loss</li>
+<li><span class="math inline">\(F(f)\)</span> continuous in <span
+class="math inline">\(f\)</span></li>
+</ul>
+</section>
+<section id="the-main-result" class="slide level2">
+<h2>The Main Result</h2>
+<p>Three axioms <span class="math inline">\(\Rightarrow\)</span> unique
+form: <span class="math display">\[F(f) = c(H(p) - H(q))\]</span></p>
+<ul>
+<li>Information loss = scaled entropy difference</li>
+<li>Shannon entropy emerges from axioms</li>
+<li>No other measure satisfies all three</li>
+</ul>
+<aside class="notes">
+I really like this because it appeals to some idea I’d like to be true:
+that entropy is more fundamental than probability. Probability always
+asks what will happen, what does happen. Entropy, especially in things
+like channel coding, gives you impossibilities. Impossibilities are much
+more robust than predictions. That’s one reason I’m fascinated by
+entropy, though I’m probably less expert in it than everyone else in the
+room.
+</aside>
+</section>
+<section id="the-inaccessible-game-setup" class="slide level2">
+<h2>The Inaccessible Game Setup</h2>
+<aside class="notes">
+So what does the no-barber principle help us with? If I want to avoid
+external structure, and I now have a mechanism for representing
+information loss, what I want to do is enforce information conservation.
+If we have defined a form of information loss, it feels like we can now
+isolate the game from observation or interaction — we can say that no
+external observer can extract or inject information. The aim is to build
+a game in the following way: a representation of information loss and a
+prohibition of information exchange with the game. I’m certainly not
+doing this perfectly, but that’s the sort of thing I’m aiming for. It’s
+like a selection principle for the mathematics I want to use in the
+game.
+</aside>
+<ul>
+<li>Avoid external structure.</li>
+<li>Represent information loss</li>
+<li>Enforce information conservation</li>
+</ul>
+</section>
+<section id="information-isolation" class="slide level2">
+<h2>Information Isolation</h2>
+<aside class="notes">
+The constraint I use is this: I don’t know what the variables in this
+game are, because I can’t look inside the game. But I use <span
+class="math inline">\(h_i\)</span> for what I’m calling an atomic
+marginal entropy — the marginal entropy of each subsystem.
+</aside>
+<ul>
+<li>Define information loss</li>
+<li>Isolate game from observation/interaction</li>
+<li>No external observer can extract or inject information</li>
+</ul>
+</section>
+<section id="marginal-entropy-conservation" class="slide level2">
+<h2>Marginal Entropy Conservation</h2>
+<aside class="notes">
+And then the claim is that the sum of those marginal entropies is
+conserved. I haven’t seen this type of constraint before. And I sort of
+pause there — everything falls from that. If it’s flawed in some way,
+everything else I’ve done collapses, but don’t let that make you shy
+about criticising it.
+</aside>
+<div>
+<p><span class="math display">\[
+\sum_{i=1}^N h_i = C
+\]</span></p>
+<ul>
+<li class="fragment">Isolation: <em>cf</em> energy conservation — but
+for information</li>
+</ul>
+</div>
+<aside class="notes">
+The reason I want it to be this atomic form is a notion of
+exchangeability amongst the game’s variables. If I start talking about
+interactions, I think there’s a danger of breaking that. It’s also an
+extensive property — it feels like the type of property where in the
+future I could take it to infinity and do something non-parametric. I
+haven’t done that, but I’m not ruling it out. And I don’t know what the
+underlying dimension is — that would be an external thing. The aim is to
+isolate the system, which will prevent barbers from intervening.
+</aside>
+<aside class="notes">
+So why was I looking for something like this? Well, in these kinds of
+systems, if you look at how effective rules emerge in things like
+physics, energy conservation tends to be a thing. There has to be
+something conserved — some constraint.
+</aside>
+</section>
+<section id="the-classical-observer" class="slide level2">
+<h2>The Classical Observer</h2>
+<div class="figure">
+<div id="observer-composite-independent-figure" class="figure-frame">
+<object class data="https://mlatcl.github.io/iei/slides/diagrams/physics/observer-composite-independent.svg" width="90%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+Here the observer is monitoring the movements of the particles. We’ve
+plotted the velocities alongside the 1 standard deviation contour of
+their theoretical distribution.
+</aside>
+</section>
+<section id="the-classical-observer---correlated" class="slide level2">
+<h2>The Classical Observer - Correlated</h2>
+<div class="figure">
+<div id="observer-composite-correlated-figure" class="figure-frame">
+<object class data="https://mlatcl.github.io/iei/slides/diagrams/physics/observer-composite-correlated.svg" width="90%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+Again the observer is monitoring the movements of the particles, but
+here their motion is correlated (<span
+class="math inline">\(\rho=0.95\)</span>).
+</aside>
+</section>
+<section id="the-classical-observer---anti-correlated"
+class="slide level2">
+<h2>The Classical Observer - Anti-correlated</h2>
+<div class="figure">
+<div id="observer-composite-anti-correlated-figure"
+class="figure-frame">
+<object class data="https://mlatcl.github.io/iei/slides/diagrams/physics/observer-composite-anti-correlated.svg" width="90%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+Here the observer is monitoring the movements of the particles, but here
+their motion is anti-correlated (<span
+class="math inline">\(\rho=-0.95\)</span>).
+</aside>
+<aside class="notes">
+Conceptually, imagine a classic physics setup where you can see inside a
+box: there are a number of particles moving around, sampled from random
+Gaussians. If you plot their velocities, they sit within a circle. In
+this case, the marginal <span class="math inline">\(h_i\)</span> would
+be their velocity in each direction. The marginal distribution in each
+direction is Gaussian. Now, if the particles are correlated — everything
+tending to move in one diagonal direction — interestingly, the marginal
+entropies are the same. Although these are correlated, I’m not saying
+anything about the correlation when I conserve the marginal entropies,
+because if you look at the marginal distribution in each direction, it’s
+the same as in the uncorrelated case. And if they’re anti-correlated,
+it’s the same again. So I’m not making any statements about independence
+with this constraint.
+</aside>
+</section>
+<section id="the-classical-observer---inaccessible"
+class="slide level2">
+<h2>The Classical Observer - Inaccessible</h2>
+<div class="figure">
+<div id="observer-composite-inaccessible-figure" class="figure-frame">
+<object class data="https://mlatcl.github.io/iei/slides/diagrams/physics/observer-composite-inaccessible.svg" width="90%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+Here the observer is blocked from monitoring anything inside the sytem.
+</aside>
+</section>
+<section id="joint-entropy" class="slide level2">
+<h2>Joint Entropy</h2>
+<ul>
+<li>We don’t see see the outcome space</li>
+<li>But we know it has a joint entropy</li>
+</ul>
+<aside class="notes">
+Now imagine that the observer is not integrated. They cannot see inside
+the system. They don’t have access to the outcome space. We don’t see
+the individual outcomes; we just know there’s a joint entropy associated
+with the system. The observer has a marginal entropy for each variable
+they interact with, but they don’t have access to the joint. This is the
+inaccessible part — the inner workings are hidden. The observer has
+their own perspective, not direct access to the internals of the game.
+</aside>
+<aside class="notes">
+Callback to Week 5: students already know mutual information as KL to
+the product of marginals. Multi-information is the same object for <span
+class="math inline">\(N\)</span> variables, so <span
+class="math inline">\(\sum_i h_i = C\)</span> immediately becomes <span
+class="math inline">\(I + H = C\)</span>.
+</aside>
+</section>
+<section id="the-i-h-c-structure" class="slide level2">
+<h2>The <span class="math inline">\(I + H = C\)</span> Structure</h2>
+<aside class="notes">
+So here’s the key relationship. From <span class="math inline">\(\sum_i
+h_i = C\)</span>, with a little algebra — using the fact that for a
+joint distribution the joint entropy equals the sum of marginal
+entropies minus the multi-information — I can show that <span
+class="math inline">\(I + H = C\)</span>.
+</aside>
+<p><span class="math display">\[
+\sum_{i=1}^N h_i = C
+\]</span></p>
+<p><em>What does this conservation imply for dynamics?</em></p>
+</section>
+<section id="multi-information-measuring-correlation"
+class="slide level2">
+<h2>Multi-Information: Measuring Correlation</h2>
+<p><span class="math display">\[
+I = \sum_{i=1}^N h_i - H
+\]</span></p>
+<aside class="notes">
+So the multi-information <span class="math inline">\(I\)</span> and the
+joint entropy <span class="math inline">\(H\)</span> sum to a constant.
+The joint entropy is basically how spread out the distribution is. The
+multi-information is how correlated the variables are.
+</aside>
+</section>
+<section id="information-action" class="slide level2">
+<h2>‘Information Action’</h2>
+<aside class="notes">
+So you have this trade-off: you can have maximum correlation, or maximum
+entropy, but not both at the same time. The game will be about
+converting multi-information into entropy.
+</aside>
+<p><span class="math display">\[
+I + H = C
+\]</span></p>
+<p><em>Conserved quantity splits into two parts</em></p>
+</section>
+<section id="analogy-to-classical-mechanics" class="slide level2">
+<h2>Analogy to classical mechanics</h2>
+<div>
+<ul>
+<li class="fragment">Energy: <span class="math inline">\(V + T =
+E\)</span></li>
+<li class="fragment">Information: <span class="math inline">\(I + H =
+C\)</span></li>
+<li class="fragment">System “rolls downhill” from correlation to
+disorder</li>
+</ul>
+</div>
+<aside class="notes">
+Think of it like potential energy and kinetic energy: the correlation is
+potential energy, the entropy is kinetic energy. In equilibrium you’d
+have an equal mix. But we start in a highly correlated state — that’s
+what I mean by the origin — and the system evolves to maximize entropy.
+</aside>
+<aside class="notes">
+So now I have the game. I’ve got <span class="math inline">\(I + H =
+C\)</span>. And I want the dynamics of the system to maximise <span
+class="math inline">\(H\)</span>. But to set up what those dynamics look
+like, I need to parameterise the configuration space.
+</aside>
+</section>
+<section id="entropy-configuration-mapping" class="slide level2">
+<h2>Entropy Configuration Mapping</h2>
+<div class="figure">
+<div id="configurations-to-entropy-line-figure" class="figure-frame">
+<object class="svgplot " data="https://mlatcl.github.io/iei/slides/diagrams/information-game/configurations-to-entropy-line.svg" width="80%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+Many configurations (density matrices <span
+class="math inline">\(\rho\)</span>) map under von Neumann entropy <span
+class="math inline">\(S\)</span> to a single real number. Configurations
+with the same entropy value are isoentropy; they form an equivalence
+class. The quotient is a totally ordered chain of entropy levels.
+</aside>
+</section>
+<section id="the-entropy-ladder" class="slide level2">
+<h2>The Entropy Ladder</h2>
+<div class="figure">
+<div id="entropy-ladder-figure" class="figure-frame">
+<object class="svgplot " data="https://mlatcl.github.io/iei/slides/diagrams/information-game/entropy-ladder.svg" width="40%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+The entropy ladder: each rung is an isoentropy class. Multiple
+configurations sit at the same rung. Dynamics move the system up the
+ladder (entropy increase) subject to the marginal entropy conservation
+constraint.
+</aside>
+<aside class="notes">
+In between are all the mixed states. And entropy labels the rungs. The
+entropy induces a preorder on configurations — not a total order,
+because many configurations share the same entropy value. If you
+quotient by the equivalence relation that says two configurations are
+equivalent if they have the same entropy, you get a poset of entropy
+levels, which embeds totally ordered in the non-negative reals.
+</aside>
+</section>
+<section id="dynamics-from-week-6s-geometry" class="slide level2">
+<h2>Dynamics from Week 6’s Geometry</h2>
+<aside class="notes">
+Direct callback to Week 6 on the board: we already proved <span
+class="math inline">\(H = \psi - \theta\cdot\eta\)</span> and <span
+class="math inline">\(\nabla^{\mathrm{nat}} H = -\theta\)</span>. Here
+we see what happens when you constrain that flow to preserve <span
+class="math inline">\(\sum_i h_i = C\)</span>.
+</aside>
+</section>
+<section id="axiomatically-distinguished" class="slide level2">
+<h2>Axiomatically Distinguished</h2>
+<aside class="notes">
+Now I want to say what the dynamics of this game look like. I want to
+choose the dynamics that maximise entropy production, subject to the
+conservation constraint. The motivation is the no-barber idea: without
+external structure, there’s no privileged reference, so I should select
+the dynamics that most efficiently increase entropy. In the Fisher
+information geometry, the most efficient direction is the natural
+gradient of entropy.
+</aside>
+<blockquote>
+<p>A choice is axiomatically distinguished if it is uniquely
+identifiable within the game’s axioms — without external structure such
+as Hamiltonians, clocks, or coordinates.</p>
+</blockquote>
+</section>
+<section id="maximum-entropy-production" class="slide level2">
+<h2>Maximum Entropy Production</h2>
+<aside class="notes">
+And the natural gradient of entropy with respect to the natural
+parameters turns out to be <span
+class="math inline">\(-\boldsymbol{\theta}\)</span>. So without the
+constraint, the dynamics are <span
+class="math inline">\(\dot{\boldsymbol{\theta}} =
+-\boldsymbol{\theta}\)</span> — just exponential decay to equilibrium.
+That’s the axiomatically distinguished trajectory for an unconstrained
+system.
+</aside>
+<ul>
+<li>Maximum entropy production: unique in Fisher metric</li>
+<li>Constraint: marginal entropy conservation</li>
+</ul>
+</section>
+<section id="maximum-entropy-production-1" class="slide level2">
+<h2>Maximum Entropy Production</h2>
+<p>Maximise <span class="math display">\[
+\frac{\text{d}H}{\text{d}\tau}
+\]</span> subject to <span class="math inline">\(\sum_i h_i =
+C\)</span></p>
+</section>
+<section id="constrained-entropy-ascent" class="slide level2">
+<h2>Constrained Entropy Ascent</h2>
+</section>
+<section id="entropy-via-the-log-partition-function"
+class="slide level2">
+<h2>Entropy via the Log-Partition Function</h2>
+<p><span class="math display">\[H(\boldsymbol{\theta}) =
+\psi(\boldsymbol{\theta}) -
+\boldsymbol{\theta}\cdot\nabla\psi(\boldsymbol{\theta})\]</span></p>
+<ul>
+<li><span class="math inline">\(\psi(\boldsymbol{\theta})\)</span>:
+log-partition function (CGF)</li>
+<li><span class="math inline">\(\boldsymbol{\eta} = \nabla\psi\)</span>:
+moment parameters <span class="math inline">\(\eta_k =
+\mathbb{E}[f_k]\)</span></li>
+<li><span class="math inline">\(G(\boldsymbol{\theta}) =
+\nabla^2\psi\)</span>: Fisher information matrix</li>
+</ul>
+</section>
+<section id="natural-gradient-of-entropy" class="slide level2">
+<h2>Natural Gradient of Entropy</h2>
+<p><span class="math display">\[\nabla_{\!\boldsymbol{\theta}} H =
+-G(\boldsymbol{\theta})\boldsymbol{\theta}\]</span></p>
+<p>Natural gradient: <span class="math display">\[\nabla^{\mathrm{nat}}
+H = G^{-1}\nabla_{\!\boldsymbol{\theta}} H =
+-\boldsymbol{\theta}\]</span></p>
+<ul>
+<li>Steepest entropy ascent <span
+class="math inline">\(\Rightarrow\)</span> <span
+class="math inline">\(\dot{\boldsymbol{\theta}} \propto
+-\boldsymbol{\theta}\)</span></li>
+<li>Descent in natural parameters — the symmetric part</li>
+</ul>
+</section>
+<section id="constrained-natural-gradient-dynamics"
+class="slide level2">
+<h2>Constrained Natural Gradient Dynamics</h2>
+<p><span class="math display">\[\dot{\boldsymbol{\theta}} =
+-\boldsymbol{\theta} + \nu(\tau)\,G^{-1}(\boldsymbol{\theta})
+\mathbf{a}(\boldsymbol{\theta})\]</span></p>
+<p><span class="math inline">\(\mathbf{a}(\boldsymbol{\theta}) =
+\nabla_{\!\boldsymbol{\theta}}\!\sum_i h_i\)</span> — constraint
+gradient.</p>
+<p><span class="math display">\[\nu(\tau) =
+\frac{\mathbf{a}^\top\boldsymbol{\theta}}{\mathbf{a}^\top
+G^{-1}\mathbf{a}}\]</span></p>
+<aside class="notes">
+When you add the constraint, you get a Lagrange multiplier. And the
+Lagrange multiplier has to be solved for from the consistency condition.
+You get a projected natural gradient flow. The projection of <span
+class="math inline">\(-\boldsymbol{\theta}\)</span> onto the constraint
+surface, using the Fisher metric, is the constrained dynamics. And the
+key thing — which is the reason this connects to GENERIC — is that when
+you linearise around an equilibrium point, the Lagrange multiplier is a
+function of <span class="math inline">\(\boldsymbol{\theta}\)</span>.
+Its <span class="math inline">\(\boldsymbol{\theta}\)</span>-dependence,
+when you differentiate, generates an antisymmetric term in the
+linearised dynamics. That antisymmetric term is what becomes the
+reversible Hamiltonian dynamics.
+</aside>
+</section>
+<section id="generic-like-structure" class="slide level2">
+<h2>GENERIC-like Structure</h2>
+<aside class="notes">
+The linearised dynamics decompose into a symmetric part and an
+antisymmetric part. The symmetric part is irreversible and produces
+entropy. The antisymmetric part is reversible — entropy-conserving
+rotations.
+</aside>
+<ul>
+<li>Linearise around <span
+class="math inline">\(\boldsymbol{\theta}^*\)</span></li>
+<li><span class="math inline">\(\mathbf{q} = \boldsymbol{\theta} -
+\boldsymbol{\theta}^*\)</span></li>
+</ul>
+</section>
+<section id="linearised-flow" class="slide level2">
+<h2>Linearised Flow</h2>
+<p><span class="math display">\[\dot{\mathbf{q}} = M\mathbf{q}\]</span>
+where <span class="math inline">\(M = S + A\)</span></p>
+<ul>
+<li><span class="math inline">\(S\)</span> is symmetric and irreversible
+(entropy production)</li>
+<li><span class="math inline">\(A\)</span> is antisymmetric and
+reversible (entropy-conserving)</li>
+</ul>
+<aside class="notes">
+And this structure is exactly what’s called GENERIC: General Equation
+for Non-Equilibrium Reversible–Irreversible Coupling. It was derived by
+Öttinger and collaborators in a very different way — from a
+first-principles non-equilibrium thermodynamics perspective. What’s
+interesting here is that this structure is being derived from the
+information-geometric setting of the inaccessible game, not imposed from
+outside. It’s a consequence of maximum entropy production plus
+information isolation.
+</aside>
+</section>
+<section id="information-relaxation-dynamics" class="slide level2">
+<h2>Information Relaxation Dynamics</h2>
+<aside class="notes">
+A toy example illustrates this. Start with a bivariate Gaussian with
+correlation <span class="math inline">\(\rho\)</span> close to one —
+highly correlated, low entropy. The system evolves to decorrelate. The
+multi-information decreases, the entropy increases, and the total <span
+class="math inline">\(I + H\)</span> stays constant. The marginal
+entropies don’t change throughout. If you were only monitoring the
+marginals you’d see nothing — the system is inaccessible. The dynamics
+are happening in the correlations, which the outside observer can’t see.
+</aside>
+<div class="figure">
+<div id="i-plus-h-relaxation-figure" class="figure-frame">
+<object class="svgplot " data="https://mlatcl.github.io/iei/slides/diagrams/information-game/i-plus-h-relaxation.svg" width="80%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+Left: Multi-information <span class="math inline">\(I\)</span> decreases
+as joint entropy <span class="math inline">\(H\)</span> increases,
+conserving <span class="math inline">\(I + H = C\)</span>. The colored
+regions show how the conserved quantity splits between correlation (red)
+and entropy (blue). Right: Marginal entropies remain constant
+throughout, making the system inaccessible to external observation.
+</aside>
+<aside class="notes">
+Callback to Week 1 (<em>entropy forbids</em>) and Week 4 (grouping /
+non-negative conditional entropy): Shannon entropy structurally forbids
+<span class="math inline">\(H = 0\)</span> with positive marginals.
+</aside>
+</section>
+<section id="classical-obstruction-at-the-origin" class="slide level2">
+<h2>Classical Obstruction at the Origin</h2>
+<aside class="notes">
+Here’s what I think is the most interesting result from the origin
+paper. We want the game to start from some origin state. Thinking about
+it like thermodynamics, you start with zero entropy — the most ordered
+state possible — and the system evolves towards maximum entropy. In the
+classical world, the origin would be a probability distribution with
+zero joint entropy, which means a point mass, a delta function. But a
+delta function has zero marginal entropies too.
+</aside>
+<aside class="notes">
+So if the marginal entropies sum to a constant, and the constant is
+<span class="math inline">\(C\)</span>, then <span
+class="math inline">\(\sum_i h_i = C &gt; 0\)</span>. We’ve derived that
+the marginal entropies must be positive at the origin. But classical
+probability cannot give zero joint entropy with positive marginal
+entropies — information sub-additivity means the joint entropy is at
+least as large as each marginal.
+</aside>
+<ul>
+<li>Boundary Condition <span class="math display">\[
+I = C, \quad H = 0
+\]</span></li>
+<li>Conditional Shannon entropies always <span
+class="math inline">\(\geq 0\)</span>.</li>
+<li>Prohibits <span class="math inline">\(H=0\)</span> with positive
+marginals.</li>
+</ul>
+</section>
+<section id="von-neumann-entropy-resolution" class="slide level2">
+<h2>Von Neumann Entropy Resolution</h2>
+<aside class="notes">
+The only way out is von Neumann entropy and entanglement. An entangled
+pure state has zero joint entropy and positive marginal entropies. That
+is the mathematical necessity of going to von Neumann. Within this
+programme, the move is forced.
+</aside>
+<ul>
+<li><p>Entanglement leads to negative conditional entropy.</p></li>
+<li><p>Pure entangled state: <span class="math display">\[
+S(\rho_{AB}) = 0, \quad S(\rho_A) &gt; 0, \quad S(\rho_B) &gt; 0
+\]</span></p></li>
+</ul>
+</section>
+<section id="information-loss-axioms" class="slide level2">
+<h2>Information Loss Axioms</h2>
+<ul>
+<li>Provided by <span class="citation"
+data-cites="Parzygnat-functorial22">Parzygnat (2022)</span> (quantum
+analogue of <span class="citation"
+data-cites="Baez-characterisation11">Baez et al. (2011)</span>)</li>
+</ul>
+</section>
+<section id="the-matrix-exponential-family" class="slide level2">
+<h2>The Matrix Exponential Family</h2>
+<aside class="notes">
+In the quantum version, the probability distribution is replaced by a
+density matrix. The exponential family becomes the matrix exponential
+family. The natural parameters now label operators, and the state is
+<span class="math inline">\(\rho = \exp(K - \psi I)\)</span> where <span
+class="math inline">\(K\)</span> is a Hermitian operator. The BKM metric
+— the Bogoliubov–Kubo–Mori metric — plays the role of the Fisher
+information.
+</aside>
+<p><span class="math display">\[
+\rho(\boldsymbol{\theta}) = \exp\!\left(\sum_k \theta_k F_k -
+\psi(\boldsymbol{\theta})\,\mathbf{I}\right)
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\boldsymbol{\theta}\)</span>: natural
+parameters</li>
+<li><span class="math inline">\(\psi(\boldsymbol{\theta}) =
+\log\,\mathrm{tr}\exp\!\left(\sum_k\theta_k F_k\right)\)</span>:
+cumulant generating function</li>
+<li><span class="math inline">\(G(\boldsymbol{\theta}) =
+\nabla^2\psi(\boldsymbol{\theta})\)</span>: BKM metric (quantum Fisher
+information)</li>
+</ul>
+</section>
+<section id="faithful-states" class="slide level2">
+<h2>Faithful States</h2>
+<aside class="notes">
+And the faithful states, the ones where <span
+class="math inline">\(\rho\)</span> is strictly positive definite, are
+the interior of this family. The boundary consists of pure states, and
+the BKM metric diverges at the boundary. This is what makes the
+pure-state origin special — it is infinitely distant in the BKM metric.
+</aside>
+<ul>
+<li>Implies <em>faithful</em> states (full rank <span
+class="math inline">\(\rho\)</span>)</li>
+<li>Pure states are on <em>boundary</em> of family</li>
+<li>BKM Metric is <em>divergent</em></li>
+</ul>
+</section>
+<section id="the-lme-origin" class="slide level2">
+<h2>The LME Origin</h2>
+<aside class="notes">
+There’s a beautiful consequence of all this. The LME origin — the
+locally maximally entangled state — is the unique pure state where all
+marginal entropies are at their maximum allowed value. It’s the state
+that saturates the constraint. When you compute the BKM distance from
+any mixed state to this pure state, you get infinity — it’s infinitely
+far away in the quantum information geometry.
+</aside>
+<aside class="notes">
+But what should the value of <span class="math inline">\(C\)</span> be?
+By our axiomatically distinguished principle we should set it to some
+unique number. For example the maximum value.
+</aside>
+<ul>
+<li>Globally pure state: <span
+class="math inline">\(S(\rho)=0\)</span></li>
+<li><span class="math inline">\(C = C_{\max} = \sum_i \log d_i\)</span>
+(axiomatically distinguished)</li>
+<li>Implies each marginal maximally mixed: <span
+class="math inline">\(s_i = \log d_i\)</span></li>
+</ul>
+</section>
+<section id="constraint-saturation-and-the-gibbs-lock"
+class="slide level2">
+<h2>Constraint Saturation and the Gibbs Lock</h2>
+<aside class="notes">
+So the trajectory that maximises entropy production approaches this
+state only asymptotically as you go backwards in time. The origin is
+never actually reached; it is a distinguished asymptote. And the
+saturation diagrams show this: the marginal entropies are constrained to
+sum to <span class="math inline">\(C\)</span>, and they can’t both be
+individually at their maximum unless the system is at the LME state,
+which would require zero joint entropy. That’s the second-order
+constraint kicking in: as the system approaches the saturation boundary,
+a new constraint is activated.
+</aside>
+<ul>
+<li>Marginal entropies linked: <span class="math inline">\(s_1 + s_2 =
+C\)</span> (conserved sum)</li>
+<li>Individual ceilings: <span class="math inline">\(s_i \leq \log
+d_i\)</span></li>
+<li>Trade-off: as one marginal rises, the other must fall</li>
+</ul>
+</section>
+<section id="linked-marginal-entropies" class="slide level2">
+<h2>Linked Marginal Entropies</h2>
+<div class="figure">
+<div id="marginal-entropy-tradeoff-figure" class="figure-frame">
+<object class="svgplot " data="https://mlatcl.github.io/iei/slides/diagrams/information-game/marginal-entropy-tradeoff.svg" width="70%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+The marginal-entropy conservation constraint <span
+class="math inline">\(s_1 + s_2 = C\)</span> in the <span
+class="math inline">\((s_1,s_2)\)</span> plane. The dashed lines mark
+the individual ceilings <span class="math inline">\(s_i = \log
+d\)</span>. Along the constraint segment, increasing one marginal
+entropy forces a decrease in the other.
+</aside>
+</section>
+<section id="saturation-and-second-order" class="slide level2">
+<h2>Saturation and Second Order</h2>
+<div>
+<ul>
+<li class="fragment">At <span class="math inline">\(C=C_{\max}\)</span>:
+every <span class="math inline">\(s_i = \log d_i\)</span> — each at its
+individual ceiling</li>
+<li class="fragment">Marginals locked: <span
+class="math inline">\(s_i(\tau) = \log d_i\)</span> for all time</li>
+</ul>
+</div>
+</section>
+<section id="saturation-of-constraint" class="slide level2">
+<h2>Saturation of Constraint</h2>
+<div class="figure">
+<div id="marginal-entropy-saturation-figure" class="figure-frame">
+<object class="svgplot " data="https://mlatcl.github.io/iei/slides/diagrams/information-game/marginal-entropy-saturation.svg" width="70%" style=" ">
+</object>
+</div>
+</div>
+<aside class="notes">
+As <span class="math inline">\(C\)</span> increases toward <span
+class="math inline">\(C_{\max} = \sum_i \log d_i\)</span>, the
+accessible constraint segment (coloured lines) shrinks. At <span
+class="math inline">\(C = C_{\max}\)</span> the constraint collapses to
+the single corner point (red dot), the LME origin, where every marginal
+entropy is individually at its ceiling and the constraint gradient
+vanishes.
+</aside>
+</section>
+<section id="saturation-of-constraint-1" class="slide level2">
+<h2>Saturation of Constraint</h2>
+<div>
+<ul>
+<li class="fragment">First-order condition vacuous</li>
+<li class="fragment">Admissible velocities: <span
+class="math inline">\(\dot{\boldsymbol{\theta}}\in \ker\nabla^2 \sum_i
+h_i\)</span></li>
+</ul>
+</div>
+</section>
+<section id="generic-dynamics-at-the-origin" class="slide level2">
+<h2>GENERIC Dynamics at the Origin</h2>
+<p>At the LME origin, constraint geometry produces a GENERIC
+decomposition <span class="citation"
+data-cites="Lawrence-origin26">(Lawrence, 2026)</span>:</p>
+<ul>
+<li>Reversible (Lax): <span class="math inline">\(\dot{\rho} =
+-\mathrm{i}[K,\rho]\)</span> — von Neumann equation emerges</li>
+<li>Irreversible (SEA): steepest entropy ascent in marginal-preserving
+subspace</li>
+</ul>
+</section>
+<section id="the-origin-is-unreachable" class="slide level2">
+<h2>The Origin is Unreachable</h2>
+<ul>
+<li><span
+class="math inline">\(\|\boldsymbol{\theta}\|\to\infty\)</span> as <span
+class="math inline">\(\rho\to\rho_{\text{pure}}\)</span></li>
+<li>Fisher (BKM) metric degenerates at boundary</li>
+<li>Infinite Fisher distance — never literally reached</li>
+<li><em>Trajectory distinguished by its asymptotic origin, not a literal
+start</em></li>
+</ul>
+</section>
+<section id="entropy-time" class="slide level2">
+<h2>Entropy Time</h2>
+<aside class="notes">
+One of the things that the no-barber principle prohibits is an external
+time parameter. So there’s no external clock. Instead, we use entropy as
+a measure of progress. You can reparameterise the trajectory so that
+entropy increases by a fixed amount per unit of the new parameter —
+entropy-time. This is an internally defined clock.
+</aside>
+<ul>
+<li>Need: an <em>internal</em> clock — external clocks forbidden by
+isolation</li>
+<li>Game time <span class="math inline">\(\tau\)</span>: affine
+parameter, degenerates at origin</li>
+</ul>
+</section>
+<section id="entropy-time-1" class="slide level2">
+<h2>Entropy Time</h2>
+<p><span class="math display">\[\frac{\text{d}S}{\text{d}t} = c \quad
+\text{(constant entropy production)}\]</span></p>
+<ul>
+<li><p>1 unit of <span class="math inline">\(t\)</span> = <span
+class="math inline">\(c\)</span> nats of entropy produced</p></li>
+<li><p>No external clock, temperature, or Hamiltonian</p></li>
+<li><p>Progress measured by entropy produced</p></li>
+</ul>
+<aside class="notes">
+In any reparameterisation, what you really care about is the rate at
+which entropy is produced per unit entropy-time. Once you do this, you
+get a very clean separation between the reversible dynamics and the
+irreversible dynamics, because the irreversible part is the one that
+produces entropy. The reversible part — the antisymmetric part —
+produces no entropy. It’s pure rotation.
+</aside>
+</section>
+<section id="from-information-geometry-to-hamiltonian-mechanics"
+class="slide level2">
+<h2>From Information Geometry to Hamiltonian Mechanics</h2>
+<ul>
+<li>No imposed Hamiltonian</li>
+<li>Can it be back-fitted from the game’s oscillating modes?</li>
+<li>Saturation: all marginals pinned to maximally mixed states <em>(Work
+in preparation)</em></li>
+</ul>
+</section>
+<section id="saturation-and-the-correlation-sector"
+class="slide level2">
+<h2>Saturation and the Correlation Sector</h2>
+<ul>
+<li>Saturation pins every marginal: <span class="math inline">\(\rho_k =
+I/d_k\)</span></li>
+<li>Correlation sector <span class="math inline">\(\mathcal{C} =
+\ker(\operatorname{tr}_{\neq k})\ \forall k\)</span></li>
+<li>Reversible dynamics: compressed commutator <span
+class="math inline">\(L_\kappa\)</span> on <span
+class="math inline">\(\mathcal{C}\)</span></li>
+</ul>
+</section>
+<section id="the-ritz-criterion-back-fitting-a-hamiltonian"
+class="slide level2">
+<h2>The Ritz Criterion: Back-fitting a Hamiltonian</h2>
+<ul>
+<li>Ritz combination rule <span class="math inline">\(\omega_{ik} =
+\omega_{ij} + \omega_{jk}\)</span>
+<ul>
+<li>a flatness condition</li>
+</ul></li>
+<li>Back-fitted Hamiltonian iff connection is <em>exact</em> (vertex
+potential exists)</li>
+<li>This is the criterion, not an assumption</li>
+</ul>
+<!--
+
+
+## Compliance Dichotomy and the Dressing Field 
+
+
+
+
+
+
+
+* Vacuous compliance: bare frequency $x$ (thermmal-time sector)
+* Active compliance: dressed frequency $x\lambda_\kappa < x$
+* $\lambda_\kappa = \sqrt{(d^2{-}4)/(d^2{-}4{+}4\eta)}$
+* Qubit pairs: no clock; qutrit pairs: minimal clock
+
+
+
+
+## Composite Backgrounds, Holonomy, and Locality 
+
+
+
+
+
+
+
+* Composite: two compliance classes on same level pair — a *digon*
+* Holonomy: $e^{ix(1-\lambda_\kappa)t}$ — flat connection breaks
+* Two rival flat subgraphs: generated (dressed) vs inherited (bare/thermal-time)
+* Locality from no-barber: global clock needs external frame, local clocks don't
+
+
+<aside class="notes">
+The third paper is about how Hamiltonian structure emerges. The framing has changed significantly from the version I presented at DAMTP. The key condition is no longer a "Gibbs-locked" alignment — it's saturation. When the constraint saturates, all marginals are pinned to the maximally mixed state and all structure lives in the correlations. The oscillating modes of the compressed commutator on the correlation sector are the candidates for Hamiltonian transitions. Whether a Hamiltonian can be back-fitted is the Ritz criterion: do those modes satisfy the combination rule $\omega_{ik} = \omega_{ij} + \omega_{jk}$?
+
+There's a beautiful compliance dichotomy. Modes with at least two traceless site factors are invisible to every marginal — the constraint cannot see them, so they pass through undressed and oscillate at the bare modular gap. These are the thermal-time modes. Single-site modes must be projected to stay within the correlation sector; they pay a spectral price, the dressing factor $\lambda_\kappa$. For qubits, $\lambda_\kappa = 0$ — no clock. For qutrits, you get the minimal bipartite clock.
+
+Composite backgrounds create a multigraph with parallel edges: a digon connecting the same level pair at two different frequencies — dressed and bare. The connection curves. There are two rival flat subgraphs. And locality emerges from the no-barber principle: a global clock across $N$ parties would require a flat frame connection on a cyclic party graph, which only an external frame could enforce. Pairwise and cluster clocks are forests — no cycles, no coordination, no barber needed.
+</aside>
+-->
+</section>
+<section id="conclusions" class="slide level2">
+<h2>Conclusions</h2>
+<ul>
+<li>No-barber principle</li>
+<li>Information isolation (<span class="math inline">\(I + H =
+C\)</span>)</li>
+<li>Classical origin obstruction <span
+class="math inline">\(\to\)</span> von Neumann entropy</li>
+<li>Emergent clock and effective Hamiltonian</li>
+</ul>
+<aside class="notes">
+Summarise the three papers (framework/GENERIC, origin/quantum necessity,
+Hamiltonian emergence) as work in progress — the point is that the
+tautology has mathematical teeth, and it uses the exact
+exponential-family and Fisher machinery from Weeks 5–6.
+</aside>
+</section>
+<section id="after-this-lecture" class="slide level2">
+<h2>After This Lecture</h2>
+<div>
+<ul>
+<li class="fragment">No further assessed work; feedback within 21
+days</li>
+<li class="fragment">The Week 1 question should now have a precise
+answer</li>
+<li class="fragment">Entropy forbids; probability prescribes</li>
+</ul>
+</div>
+</section>
+<section id="further-reading" class="slide level2 scrollable">
+<h2 class="scrollable">Further Reading</h2>
+<ul>
+<li>the whole paper of <span class="citation"
+data-cites="Watanabe-multiinformation60">Watanabe (1960)</span></li>
+</ul>
+</section>
+<section id="thanks" class="slide level2 scrollable">
+<h2 class="scrollable">Thanks!</h2>
+<ul>
+<li>company: <a href="https://trent.ai">Trent AI</a></li>
+<li>book: <a
+href="https://www.penguin.co.uk/books/455130/the-atomic-human-by-lawrence-neil-d/9780241625248">The
+Atomic Human</a></li>
+<li>twitter: <a href="https://twitter.com/lawrennd">@lawrennd</a></li>
+<li><a href="https://the-atomic-human.ai">The Atomic Human</a></li>
+<li>newspaper: <a
+href="http://www.theguardian.com/profile/neil-lawrence">Guardian Profile
+Page</a></li>
+<li>blog: <a
+href="http://inverseprobability.com/blog.html">http://inverseprobability.com</a></li>
+</ul>
+</section>
+<section id="references" class="slide level2 unnumbered scrollable">
+<h2 class="unnumbered scrollable">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-Baez-characterisation11" class="csl-entry" role="listitem">
+Baez, J.C., Fritz, T., Leinster, T., 2011. A characterization of entropy
+in terms of information loss. Entropy 13, 1945–1957. <a
+href="https://doi.org/10.3390/e13111945">https://doi.org/10.3390/e13111945</a>
+</div>
+<div id="ref-Jackson-munchkin01" class="csl-entry" role="listitem">
+Jackson, S., 2001. <a
+href="https://munchkin.game/gameplay/rules/">Munchkin</a>. Steve Jackson
+Games.
+</div>
+<div id="ref-Lawrence-origin26" class="csl-entry" role="listitem">
+Lawrence, N.D., 2026. The origin of the inaccessible game. <a
+href="https://doi.org/10.48550/arXiv.2601.12576">https://doi.org/10.48550/arXiv.2601.12576</a>
+</div>
+<div id="ref-Parzygnat-functorial22" class="csl-entry" role="listitem">
+Parzygnat, A.J., 2022. <a
+href="https://cahierstgdc.com/wp-content/uploads/2022/01/Parzygnat-LXIII-1.pdf">A
+functorial characterization of von <span>N</span>eumann entropy</a>.
+Cahiers de Topologie et G<span>é</span>om<span>é</span>trie
+Diff<span>é</span>rentielle Cat<span>é</span>goriques 63, 89–128.
+</div>
+<div id="ref-Watanabe-multiinformation60" class="csl-entry"
+role="listitem">
+Watanabe, S., 1960. Information theoretical analysis of multivariate
+correlation. IBM Journal of Research and Development 4, 66–82. <a
+href="https://doi.org/10.1147/rd.41.0066">https://doi.org/10.1147/rd.41.0066</a>
+</div>
+</div>
+</section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/reveal.js@3.9.2/lib/js/head.min.js"></script>
+  <script src="https://unpkg.com/reveal.js@3.9.2/js/reveal.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://github.com/hakimel/reveal.js#configuration
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: true,
+        // Display a presentation progress bar
+        progress: true,
+        // Push each slide change to the browser history
+        history: true,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'fade', // none/fade/slide/convex/concave/zoom
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // Optional reveal.js plugins
+        dependencies: [
+          { src: 'https://unpkg.com/reveal.js@3.9.2/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+          { src: 'https://unpkg.com/reveal.js@3.9.2/plugin/zoom-js/zoom.js', async: true },
+          { src: 'https://unpkg.com/reveal.js@3.9.2/plugin/math/math.js', async: true },
+          { src: 'https://unpkg.com/reveal.js@3.9.2/plugin/notes/notes.js', async: true }
+        ]
+      });
+    </script>
+  <!-- Mermaid: after Reveal.initialize (CIP-0012 template hygiene) -->
+  <script>
+    if (typeof Reveal !== 'undefined' && Reveal.addEventListener) {
+      Reveal.addEventListener('ready', function () {
+        if (typeof mermaid === 'undefined') return;
+        mermaid.initialize({
+          startOnLoad: true,
+          theme: 'base',
+          themeVariables: {
+            primaryColor: '#4a90e2',
+            primaryTextColor: '#fff',
+            primaryBorderColor: '#357abd',
+            lineColor: '#67b246',
+            fontSize: '30px',
+            fontFamily: 'arial',
+            edgeLabelBackground: 'transparent',
+            tertiaryColor: 'transparent'
+          }
+        });
+      });
+    }
+  </script>
+    </body>
+</html>
