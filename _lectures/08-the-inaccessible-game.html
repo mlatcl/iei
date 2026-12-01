@@ -3,7 +3,7 @@ title: |-
   The Inaccessible Game
 venue: "FW26, William Gates Building"
 abstract: |-
-  <p>Final session: Quiz 4 and Worksheet 4 in, then an unassessed research lecture on The Inaccessible Game. Building directly on the course’s machinery — Shannon entropy, MaxEnt, exponential families, Fisher geometry, and the natural gradient of entropy — we ask what mathematical structure is forced on a self-governing system that cannot appeal to external arbitration (the no-barber principle). Information isolation (<span class="math inline">\(I + H = C\)</span>) and constrained entropy ascent yield a GENERIC-like split into dissipative and reversible dynamics; the classical origin obstruction (<span class="math inline">\(I = C\)</span> with <span class="math inline">\(H = 0\)</span>) forces a move to noncommutative probability, von Neumann entropy, and the matrix exponential family, from which entropy time and effective Hamiltonian dynamics emerge. Course close: entropy forbids; probability prescribes. Post-quiz material is not examined.</p>
+  <p>Final session: Quiz 4 and Worksheet 4 in, then an unassessed research lecture on The Inaccessible Game. Building directly on the course’s machinery — Shannon entropy, MaxEnt, exponential families, Fisher geometry, and the natural gradient of entropy — we ask what mathematical structure is forced on a self-governing system that cannot appeal to external arbitration (the no-barber principle). Information isolation (<span class="math inline">\(I + H = C\)</span>) and constrained entropy ascent yield a GENERIC-like split into dissipative and reversible dynamics; the classical origin obstruction (<span class="math inline">\(I = C\)</span> with <span class="math inline">\(H = 0\)</span>) forces a move to noncommutative probability, von Neumann entropy, and the matrix exponential family, from which entropy time, Schottky stalls, and conserved Gibbs Hamiltonians (<span class="math inline">\(K = \beta M\)</span>, obeying Clausius’s <span class="math inline">\(\mathrm{d}S = \mathrm{d}Q/T\)</span>) emerge. Course close: entropy forbids; probability prescribes. Post-quiz material is not examined.</p>
 author:
 - given: Neil D.
   family: Lawrence
@@ -504,56 +504,25 @@ s_i(\tau) = \log d_i \quad \forall i, \;\forall \tau.
 \]</span> which diverges as the origin is approached (<span class="math inline">\(\boldsymbol{\theta}\to\infty\)</span>, metric degenerates), mapping the infinite affine-time approach to the boundary into a <em>finite</em> entropy-time interval <span class="citation" data-cites="Lawrence-origin26">(Lawrence, 2026b)</span>.</p>
 <p>Within the inaccessible game framework, the entropy time parametrisation is axiomatically distinguished: it is uniquely identifiable from within the game’s axioms, without introducing any additional external choice. Information isolation forbids a background Newtonian time, a temperature scale, spatial coordinates, or a Hamiltonian. Entropy time requires none of these — it is defined purely by the constrained information dynamics and the BFL/Parzygnat information-loss functionals.</p>
 <p>Crucially, the game does not assume an external time and then derive that entropy increases monotonically. Instead, it singles out a preferred parametrisation of the information flow in which the irreversible (dissipative) sector is uniformised. This is Jaynes’s programme taken to its logical conclusion <span class="citation" data-cites="Jaynes-information57a">Jaynes (1980)</span>: take the conservation law exact, let the dynamics emerge, and measure progress by the entropy produced.</p>
-<h2 id="from-information-geometry-to-hamiltonian-mechanics">From Information Geometry to Hamiltonian Mechanics</h2>
-<div style="text-align:right">
-<span class="editsection-bracket" style="">[</span><span class="editsection" style=""><a href="https://github.com/lawrennd/snippets/edit/main/_information-game/includes/hamiltonian-emergence-preview.md" target="_blank" onclick="ga('send', 'event', 'Edit Page', 'Edit', 'https://github.com/lawrennd/snippets/edit/main/_information-game/includes/hamiltonian-emergence-preview.md', 13);">edit</a></span><span class="editsection-bracket" style="">]</span>
-</div>
-<p>The inaccessible game has no Hamiltonian in its axioms. The question is whether Hamiltonian structure can nonetheless <em>emerge</em>, e.g. back-fitted from the game’s own oscillating correlation modes, when the marginal-entropy constraint saturates <span class="citation" data-cites="Lawrence-hamiltonian26">(Lawrence, 2026c)</span>.</p>
-<h2 id="saturation-and-the-correlation-sector">Saturation and the Correlation Sector</h2>
-<p>When the constraint saturates at <span class="math inline">\(C = C_{\max} = \sum_k \log d_k\)</span>, every marginal entropy reaches its maximum <span class="math inline">\(s_k = \log d_k\)</span>, forcing every marginal to the maximally mixed state <span class="math inline">\(\rho_k = I/d_k\)</span>. All structure then resides entirely in the <em>joint</em> correlations <span class="citation" data-cites="Lawrence-hamiltonian26">(Lawrence, 2026c)</span>.</p>
-<p>The admissible perturbations form the <em>correlation sector</em> <span class="math display">\[
-\mathcal{C} = \{ X : \operatorname{tr}_{\neq k}(X) = 0 \text{ for all } k \},
-\]</span> the common kernel of all single-site partial traces. On this tangent space the linearised reversible dynamics is generated by the <em>compressed</em> commutator <span class="math inline">\(L_\kappa = \Pi_\kappa\,\mathrm{ad}_{K_0}\,\Pi_\kappa\big|_{\mathcal{C}}\)</span>, where <span class="math inline">\(K_0 = -\log\rho_0\)</span> (trace-gauge modular generator) and <span class="math inline">\(\Pi_\kappa\)</span> is the metric projection onto <span class="math inline">\(\mathcal{C}\)</span>.</p>
-<h2 id="the-ritz-criterion-back-fitting-a-hamiltonian">The Ritz Criterion: Back-fitting a Hamiltonian</h2>
-<p>Heisenberg’s 1925 matrix mechanics can be read as a walk calculus on a transition graph: spectral lines are edges, the Ritz combination rule <span class="math inline">\(\omega_{ik} = \omega_{ij} + \omega_{jk}\)</span> is flatness of a <span class="math inline">\(U(1)\)</span> connection, and a Hamiltonian is back-fitted when this connection is exact (admits a vertex potential). The game uses this as a criterion, not an assumption: a Hamiltonian exists precisely when the oscillating modes of <span class="math inline">\(L_\kappa\)</span> satisfy Ritz closure <span class="citation" data-cites="Lawrence-hamiltonian26">(Lawrence, 2026c)</span>.</p>
-<!--
-## Compliance Dichotomy and the Dressing Field
-
-
-
-
-
-Saturated modes split into two compliance classes. *Vacuously compliant* modes (those with at least two traceless site factors) already lie in $\mathcal{C}$: the constraint cannot see them and they oscillate at their bare modular gaps. *Actively compliant* modes must be projected, dragging a compensating admixture; they pay a spectral price, i.e.\ a *dressing factor* $\lambda_\kappa < 1$, so that
-$$
-\omega = x\lambda_\kappa, \qquad \lambda_\kappa = \sqrt{\frac{d^2-4}{d^2-4+4\eta}}, \quad \eta = \frac{\kappa_{QQ}}{\kappa_\times}.
-$$
-For a qubit pair ($d=2$), $\lambda_\kappa = 0$: no oscillating admissible modes exist. The qutrit pair ($d = 3$) is the minimal bipartite clock [@Lawrence-hamiltonian26].
-
-
-
-## Composite Backgrounds, Holonomy, and Locality
-
-
-
-
-
-A composite background (e.g.\ two clusters) populates both compliance classes. Both dressed and bare modes connect the *same* level pair, producing a multigraph with a *digon*. The dressing field is non-constant on this component — taking value $1$ on the bare edge and $\lambda_\kappa$ on the dressed edge — so the $U(1)$ connection has holonomy $e^{ix(1-\lambda_\kappa)t}$. Global Ritz closure fails: the composite walks on a *magnetic* multigraph.
-
-The two rival flat subgraphs are present simultaneously: the *generated* (dressed) subgraph carries the back-fitted cluster Hamiltonian; the *inherited* (bare) subgraph is the thermal-time sector, present but demoted to interaction terms.
-
-Locality emerges from the no-barber principle itself. A global clock across $N$ parties requires a flat frame connection on a cyclic party graph — precisely what no-barber forbids, since only an external frame could enforce cycle-compatibility. Pairwise and cluster backgrounds are forests in the party graph (no cycles, no coordination needed) and are therefore the generic clock structures compatible with the game [@Lawrence-hamiltonian26].
-
-
-
-
--->
+<h2 id="emergent-thermodynamics-schottky-stalls-and-conserved-gibbs-hamiltonians">Emergent Thermodynamics: Schottky Stalls and Conserved Gibbs Hamiltonians</h2>
+<p>The inaccessible game has no Hamiltonian, no temperature, and no heat in its axioms. An externally imposed Hamiltonian would breach the no-barber principle. Instead, in ongoing work on the plateau regime, we ask two questions: <em>where does the game spend its internal time</em>, and <em>can a conserved Hamiltonian and thermodynamic relations emerge from the dynamics itself?</em></p>
+<p>The argument needs no temperature, heat, or Hamiltonian. Take the joint entropy <span class="math inline">\(S\)</span> along a monotone scale coordinate <span class="math inline">\(\lambda\)</span>, whose logarithm measures how large the modular scale has grown. Along the flow <span class="math inline">\(S\)</span> is bounded: it lies between <span class="math inline">\(S_{\min}\)</span> and <span class="math inline">\(S_{\max}\)</span>, and it reaches both bounds at the two ends of an unbounded <span class="math inline">\(\lambda\)</span>-axis. So <span class="math inline">\(S\)</span> rises from one bound to the other by a fixed, finite amount, over an infinite range.</p>
+<p>Let <span class="math inline">\(C = \mathrm{d}S/\mathrm{d}\lambda \ge 0\)</span> be the uptake rate. Its total area is <span class="math inline">\(\int C\,\mathrm{d}\lambda = \Delta S &lt; \infty\)</span>, and <span class="math inline">\(C\)</span> vanishes at both ends. A non-negative function with finite area that vanishes at both ends cannot be flat everywhere. It must rise to a hump, and the hump is where the entropy is paid out.</p>
+<p>Time is metered by entropy, <span class="math inline">\(\mathrm{d}t = \mathrm{d}S/\sigma\)</span>, so <span class="math inline">\(\mathrm{d}t/\mathrm{d}\lambda = C/\sigma\)</span>. Equal steps in <span class="math inline">\(\lambda\)</span> therefore cost most of the game’s time at the hump. The flow lingers there, and we call that lingering a <strong>Fisher plateau</strong>.</p>
+<p>The thermodynamic Hamiltonian paper gives the same argument with <span class="math inline">\(\lambda = \log T\)</span> and <span class="math inline">\(C\)</span> as a heat capacity. This is Schottky’s anomaly, and we do not need that reading here. On the isotropic ray, the game’s origin smoothed globally, the hump can be computed exactly. As system size <span class="math inline">\(L\)</span> grows, it sharpens into one collective transition that takes the majority of the internal time.</p>
+<p>The isotropic ray is one ray of an exact <strong>Bell-diagonal moduli space</strong> of the full nonlinear flow. Once a faithful ray is entered, its projective spectral shape is conserved, and the modular generator factorises as <span class="math display">\[
+K(t) = \beta(t) M,
+\]</span> where <span class="math inline">\(M\)</span> is a constant of motion. The state then takes the Gibbs–Boltzmann form from Weeks 1–3, <span class="math display">\[
+\rho(t) = \frac{e^{-\beta M}}{\operatorname{tr}(e^{-\beta M})}, \qquad T = \frac{1}{\beta}, \qquad \mathrm{d}Q = \mathrm{d}\langle M\rangle,
+\]</span> obeying the <strong>Clausius relation</strong> <span class="math inline">\(\mathrm{d}S = \mathrm{d}Q / T\)</span> exactly, with heat and temperature emerging as an internal conjugate pair.</p>
+<p>Crucially, <span class="math inline">\(M\)</span> is a <em>Gibbs-state</em> Hamiltonian rather than a mechanical one: along an invariant ray <span class="math inline">\([M, \rho] = 0\)</span>, so the state evolves by changing spectral weights in a fixed eigenframe rather than by unitary rotation. Thermodynamic structure emerges <em>prior</em> to mechanical Hamiltonian evolution — leaving both the selection of the ray from the origin and the emergence of a mechanical role for <span class="math inline">\(M\)</span> as open questions.</p>
 <h2 id="conclusions">Conclusions</h2>
 <p>We began with a tautology — self-governing systems cannot refer to external arbitration — and asked what mathematical structure it forces. Applying the no-barber principle to the information-theoretic machinery of this course yields a surprisingly tight set of conclusions:</p>
 <ul>
 <li><strong>No-barber principle.</strong> Formalised through <span class="citation" data-cites="Baez-characterisation11">Baez et al. (2011)</span> and <span class="citation" data-cites="Parzygnat-functorial22">Parzygnat (2022)</span>, internal adjudicability prohibits outcome spaces, Hamiltonians, clocks, and external observers from appearing as primitives <span class="citation" data-cites="Lawrence-nobarber26">(Lawrence, 2026a)</span>.</li>
 <li><strong>Information isolation.</strong> Conserving the marginal entropy sum <span class="math inline">\(\sum_i h_i = C\)</span> produces the trade-off <span class="math inline">\(I + H = C\)</span>, turning dynamics into the relaxation of multi-information into joint entropy.</li>
 <li><strong>Axiomatic selection.</strong> Requiring a pure-state LME origin (<span class="math inline">\(I = C, H = 0\)</span>) with positive marginal entropies is impossible under classical Shannon entropy <span class="citation" data-cites="Lawrence-origin26">(Lawrence, 2026b)</span>, forcing the move to von Neumann entropy and noncommutative probability.</li>
-<li><strong>Emergent effective rules.</strong> Without a clock or Hamiltonian in the axioms, entropy time provides an internal clock that uniformises entropy production, and in Gibbs-locked regions an effective Hamiltonian emerges from the modular generator <span class="citation" data-cites="Lawrence-hamiltonian26">(Lawrence, 2026c)</span>.</li>
+<li><strong>Emergent thermodynamics.</strong> Without a clock, temperature, or Hamiltonian in the axioms, entropy time provides an internal clock; Schottky-like entropy uptake produces a <em>Fisher plateau</em> where the system spends its internal lifetime; and on the Bell-diagonal moduli space the modular generator factorises as <span class="math inline">\(K(t) = \beta(t) M\)</span>, recovering Gibbs states and the Clausius relation <span class="math inline">\(\mathrm{d}S = \mathrm{d}Q/T\)</span> prior to mechanical unitary evolution.</li>
 </ul>
 <p>These three preprints are active work in progress. The open question they leave us with is whether quantum-mechanical structure — density matrices, von Neumann entropy, unitary evolution, Gibbs states — is, within the assumptions of the no-barber programme, the unique internally consistent language for a self-governing system.</p>
 <h2 id="after-this-lecture">After This Lecture</h2>
@@ -592,9 +561,6 @@ Lawrence, N.D., 2026b. The origin of the inaccessible game. <a href="https://doi
 </div>
 <div id="ref-Lawrence-nobarber26" class="csl-entry" role="listitem">
 Lawrence, N.D., 2026a. The no barber principle: Towards formalised selection in the inaccessible game. <a href="https://doi.org/10.48550/arXiv.2604.21945">https://doi.org/10.48550/arXiv.2604.21945</a>
-</div>
-<div id="ref-Lawrence-hamiltonian26" class="csl-entry" role="listitem">
-Lawrence, N.D., 2026c. Gibbs-lock and the emergence of hamiltonian structure in the inaccessible game.
 </div>
 <div id="ref-Lawrence-inaccessible25" class="csl-entry" role="listitem">
 Lawrence, N.D., 2025. The inaccessible game. <a href="https://doi.org/10.48550/arXiv.2511.06795">https://doi.org/10.48550/arXiv.2511.06795</a>
