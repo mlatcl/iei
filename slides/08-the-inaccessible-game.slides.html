@@ -1075,83 +1075,72 @@ produces entropy. The reversible part — the antisymmetric part —
 produces no entropy. It’s pure rotation.
 </aside>
 </section>
-<section id="from-information-geometry-to-hamiltonian-mechanics"
+<section
+id="emergent-thermodynamics-schottky-stalls-and-conserved-gibbs-hamiltonians"
 class="slide level2">
-<h2>From Information Geometry to Hamiltonian Mechanics</h2>
+<h2>Emergent Thermodynamics: Schottky Stalls and Conserved Gibbs
+Hamiltonians</h2>
 <ul>
-<li>No imposed Hamiltonian</li>
-<li>Can it be back-fitted from the game’s oscillating modes?</li>
-<li>Saturation: all marginals pinned to maximally mixed states <em>(Work
-in preparation)</em></li>
-</ul>
-</section>
-<section id="saturation-and-the-correlation-sector"
-class="slide level2">
-<h2>Saturation and the Correlation Sector</h2>
+<li>No imposed Hamiltonian, temperature, or heat</li>
+<li>Two questions:
 <ul>
-<li>Saturation pins every marginal: <span class="math inline">\(\rho_k =
-I/d_k\)</span></li>
-<li>Correlation sector <span class="math inline">\(\mathcal{C} =
-\ker(\operatorname{tr}_{\neq k})\ \forall k\)</span></li>
-<li>Reversible dynamics: compressed commutator <span
-class="math inline">\(L_\kappa\)</span> on <span
-class="math inline">\(\mathcal{C}\)</span></li>
-</ul>
-</section>
-<section id="the-ritz-criterion-back-fitting-a-hamiltonian"
-class="slide level2">
-<h2>The Ritz Criterion: Back-fitting a Hamiltonian</h2>
-<ul>
-<li>Ritz combination rule <span class="math inline">\(\omega_{ik} =
-\omega_{ij} + \omega_{jk}\)</span>
-<ul>
-<li>a flatness condition</li>
+<li>Where does the game spend its internal time?</li>
+<li>Can a conserved Hamiltonian and Clausius thermodynamics emerge?
+<em>(Work in progress)</em></li>
 </ul></li>
-<li>Back-fitted Hamiltonian iff connection is <em>exact</em> (vertex
-potential exists)</li>
-<li>This is the criterion, not an assumption</li>
 </ul>
-<!--
-
-
-## Compliance Dichotomy and the Dressing Field 
-
-
-
-
-
-
-
-* Vacuous compliance: bare frequency $x$ (thermmal-time sector)
-* Active compliance: dressed frequency $x\lambda_\kappa < x$
-* $\lambda_\kappa = \sqrt{(d^2{-}4)/(d^2{-}4{+}4\eta)}$
-* Qubit pairs: no clock; qutrit pairs: minimal clock
-
-
-
-
-## Composite Backgrounds, Holonomy, and Locality 
-
-
-
-
-
-
-
-* Composite: two compliance classes on same level pair — a *digon*
-* Holonomy: $e^{ix(1-\lambda_\kappa)t}$ — flat connection breaks
-* Two rival flat subgraphs: generated (dressed) vs inherited (bare/thermal-time)
-* Locality from no-barber: global clock needs external frame, local clocks don't
-
-
+</section>
+<section id="a-stall-is-forced" class="slide level2">
+<h2>A Stall Is Forced</h2>
+<ul>
+<li>Entropy <span class="math inline">\(S\)</span> is bounded and climbs
+from its minimum to its maximum along an unbounded scale <span
+class="math inline">\(\lambda\)</span></li>
+<li>Uptake rate <span class="math inline">\(C =
+\mathrm{d}S/\mathrm{d}\lambda \ge 0\)</span> has finite total area and
+vanishes at both ends</li>
+<li>A non-negative function like that must have a
+<strong>hump</strong></li>
+<li>Time is metered by entropy: <span
+class="math inline">\(\mathrm{d}t/\mathrm{d}\lambda \propto
+C\)</span></li>
+<li>The flow dwells at the hump: a <strong>Fisher plateau</strong></li>
+<li>Isotropic ray: exact hump, sharpening into one collective transition
+as <span class="math inline">\(L\)</span> grows</li>
+</ul>
 <aside class="notes">
-The third paper is about how Hamiltonian structure emerges. The framing has changed significantly from the version I presented at DAMTP. The key condition is no longer a "Gibbs-locked" alignment — it's saturation. When the constraint saturates, all marginals are pinned to the maximally mixed state and all structure lives in the correlations. The oscillating modes of the compressed commutator on the correlation sector are the candidates for Hamiltonian transitions. Whether a Hamiltonian can be back-fitted is the Ritz criterion: do those modes satisfy the combination rule $\omega_{ik} = \omega_{ij} + \omega_{jk}$?
-
-There's a beautiful compliance dichotomy. Modes with at least two traceless site factors are invisible to every marginal — the constraint cannot see them, so they pass through undressed and oscillate at the bare modular gap. These are the thermal-time modes. Single-site modes must be projected to stay within the correlation sector; they pay a spectral price, the dressing factor $\lambda_\kappa$. For qubits, $\lambda_\kappa = 0$ — no clock. For qutrits, you get the minimal bipartite clock.
-
-Composite backgrounds create a multigraph with parallel edges: a digon connecting the same level pair at two different frequencies — dressed and bare. The connection curves. There are two rival flat subgraphs. And locality emerges from the no-barber principle: a global clock across $N$ parties would require a flat frame connection on a cyclic party graph, which only an external frame could enforce. Pairwise and cluster clocks are forests — no cycles, no coordination, no barber needed.
+Draw the S-curve rising from <span
+class="math inline">\(S_{\min}\)</span> to <span
+class="math inline">\(S_{\max}\)</span>. Beneath it, draw its slope: a
+single bump. The bump must exist because the area under the slope is
+fixed and the slope is zero at both ends. Schottky’s name is historical;
+the heat-capacity reading is one special case, and we do not need it.
 </aside>
--->
+</section>
+<section id="conserved-gibbs-hamiltonians-and-clausius"
+class="slide level2">
+<h2>Conserved Gibbs Hamiltonians and Clausius</h2>
+<ul>
+<li>Bell-diagonal moduli space: <span class="math inline">\(K(t) =
+\beta(t) M\)</span> with <span class="math inline">\(M\)</span>
+conserved</li>
+<li>Emergent Gibbs state and Clausius relation (Weeks 1–3): <span
+class="math display">\[
+\rho(t) = \frac{e^{-\beta M}}{\operatorname{tr}(e^{-\beta M})}, \quad T
+= \frac{1}{\beta}, \quad \mathrm{d}Q = \mathrm{d}\langle M\rangle, \quad
+\mathrm{d}S = \frac{\mathrm{d}Q}{T}
+\]</span></li>
+<li>Open question: <span class="math inline">\([M, \rho] = 0\)</span> —
+thermodynamic structure emerges <em>before</em> mechanical
+evolution</li>
+</ul>
+<aside class="notes">
+Nice full-circle callback to Weeks 1–3: Gibbs–Boltzmann and Clausius
+<span class="math inline">\(\mathrm{d}S = \mathrm{d}Q/T\)</span> emerge
+internally on the conserved moduli space. Be clear about the honest open
+question: <span class="math inline">\(M\)</span> is a Gibbs-state
+Hamiltonian, not yet a mechanical generator of unitary rotation.
+</aside>
 </section>
 <section id="conclusions" class="slide level2">
 <h2>Conclusions</h2>
@@ -1161,7 +1150,8 @@ Composite backgrounds create a multigraph with parallel edges: a digon connectin
 C\)</span>)</li>
 <li>Classical origin obstruction <span
 class="math inline">\(\to\)</span> von Neumann entropy</li>
-<li>Emergent clock and effective Hamiltonian</li>
+<li>Schottky stalls, Fisher plateau, and conserved Gibbs
+Hamiltonians</li>
 </ul>
 <aside class="notes">
 Summarise the three papers (framework/GENERIC, origin/quantum necessity,
