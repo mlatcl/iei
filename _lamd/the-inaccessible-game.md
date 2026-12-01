@@ -17,9 +17,10 @@ abstract: >
   yield a GENERIC-like split into dissipative and reversible dynamics;
   the classical origin obstruction ($I = C$ with $H = 0$) forces a move
   to noncommutative probability, von Neumann entropy, and the matrix
-  exponential family, from which entropy time and effective Hamiltonian
-  dynamics emerge. Course close: entropy forbids; probability
-  prescribes. Post-quiz material is not examined.
+  exponential family, from which entropy time, Schottky stalls, and
+  conserved Gibbs Hamiltonians ($K = \beta M$, obeying Clausius's
+  $\mathrm{d}S = \mathrm{d}Q/T$) emerge. Course close: entropy forbids;
+  probability prescribes. Post-quiz material is not examined.
 author:
 - given: Neil D.
   family: Lawrence
@@ -167,7 +168,63 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 
 \include{_information-game/includes/entropy-time.md}
 
-\include{_information-game/includes/hamiltonian-emergence-preview.md}
+\subsection{Emergent Thermodynamics: Schottky Stalls and Conserved Gibbs Hamiltonians}
+
+\notes{The inaccessible game has no Hamiltonian, no temperature, and no heat in its axioms. An externally imposed Hamiltonian would breach the no-barber principle. Instead, in ongoing work on the plateau regime, we ask two questions: *where does the game spend its internal time*, and *can a conserved Hamiltonian and thermodynamic relations emerge from the dynamics itself?*}
+
+\slides{
+* No imposed Hamiltonian, temperature, or heat
+* Two questions:
+  * Where does the game spend its internal time?
+  * Can a conserved Hamiltonian and Clausius thermodynamics emerge?
+*(Work in progress)*
+}
+
+\newslide{A Stall Is Forced}
+
+\notes{The argument needs no temperature, heat, or Hamiltonian. Take the joint entropy $S$ along a monotone scale coordinate $\lambda$, whose logarithm measures how large the modular scale has grown. Along the flow $S$ is bounded: it lies between $S_{\min}$ and $S_{\max}$, and it reaches both bounds at the two ends of an unbounded $\lambda$-axis. So $S$ rises from one bound to the other by a fixed, finite amount, over an infinite range.
+
+Let $C = \mathrm{d}S/\mathrm{d}\lambda \ge 0$ be the uptake rate. Its total area is $\int C\,\mathrm{d}\lambda = \Delta S < \infty$, and $C$ vanishes at both ends. A non-negative function with finite area that vanishes at both ends cannot be flat everywhere. It must rise to a hump, and the hump is where the entropy is paid out.
+
+Time is metered by entropy, $\mathrm{d}t = \mathrm{d}S/\sigma$, so $\mathrm{d}t/\mathrm{d}\lambda = C/\sigma$. Equal steps in $\lambda$ therefore cost most of the game's time at the hump. The flow lingers there, and we call that lingering a **Fisher plateau**.
+
+The thermodynamic Hamiltonian paper gives the same argument with $\lambda = \log T$ and $C$ as a heat capacity. This is Schottky's anomaly, and we do not need that reading here. On the isotropic ray, the game's origin smoothed globally, the hump can be computed exactly. As system size $L$ grows, it sharpens into one collective transition that takes the majority of the internal time.}
+
+\slides{
+* Entropy $S$ is bounded and climbs from its minimum to its maximum along an unbounded scale $\lambda$
+* Uptake rate $C = \mathrm{d}S/\mathrm{d}\lambda \ge 0$ has finite total area and vanishes at both ends
+* A non-negative function like that must have a **hump**
+* Time is metered by entropy: $\mathrm{d}t/\mathrm{d}\lambda \propto C$
+* The flow dwells at the hump: a **Fisher plateau**
+* Isotropic ray: exact hump, sharpening into one collective transition as $L$ grows
+}
+
+\speakernotes{Draw the S-curve rising from $S_{\min}$ to $S_{\max}$. Beneath it, draw its slope: a single bump. The bump must exist because the area under the slope is fixed and the slope is zero at both ends. Schottky's name is historical; the heat-capacity reading is one special case, and we do not need it.}
+
+\newslide{Conserved Gibbs Hamiltonians and Clausius}
+
+\notes{The isotropic ray is one ray of an exact **Bell-diagonal moduli space** of the full nonlinear flow. Once a faithful ray is entered, its projective spectral shape is conserved, and the modular generator factorises as
+$$
+K(t) = \beta(t) M,
+$$
+where $M$ is a constant of motion. The state then takes the Gibbs--Boltzmann form from Weeks 1--3,
+$$
+\rho(t) = \frac{e^{-\beta M}}{\operatorname{tr}(e^{-\beta M})}, \qquad T = \frac{1}{\beta}, \qquad \mathrm{d}Q = \mathrm{d}\langle M\rangle,
+$$
+obeying the **Clausius relation** $\mathrm{d}S = \mathrm{d}Q / T$ exactly, with heat and temperature emerging as an internal conjugate pair.
+
+Crucially, $M$ is a *Gibbs-state* Hamiltonian rather than a mechanical one: along an invariant ray $[M, \rho] = 0$, so the state evolves by changing spectral weights in a fixed eigenframe rather than by unitary rotation. Thermodynamic structure emerges *prior* to mechanical Hamiltonian evolution — leaving both the selection of the ray from the origin and the emergence of a mechanical role for $M$ as open questions.}
+
+\slides{
+* Bell-diagonal moduli space: $K(t) = \beta(t) M$ with $M$ conserved
+* Emergent Gibbs state and Clausius relation (Weeks 1--3):
+$$
+\rho(t) = \frac{e^{-\beta M}}{\operatorname{tr}(e^{-\beta M})}, \quad T = \frac{1}{\beta}, \quad \mathrm{d}Q = \mathrm{d}\langle M\rangle, \quad \mathrm{d}S = \frac{\mathrm{d}Q}{T}
+$$
+* Open question: $[M, \rho] = 0$ — thermodynamic structure emerges *before* mechanical evolution
+}
+
+\speakernotes{Nice full-circle callback to Weeks 1--3: Gibbs--Boltzmann and Clausius $\mathrm{d}S = \mathrm{d}Q/T$ emerge internally on the conserved moduli space. Be clear about the honest open question: $M$ is a Gibbs-state Hamiltonian, not yet a mechanical generator of unitary rotation.}
 
 \subsection{Conclusions}
 
@@ -176,14 +233,14 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 - **No-barber principle.** Formalised through @Baez-characterisation11 and @Parzygnat-functorial22, internal adjudicability prohibits outcome spaces, Hamiltonians, clocks, and external observers from appearing as primitives [@Lawrence-nobarber26].
 - **Information isolation.** Conserving the marginal entropy sum $\sum_i h_i = C$ produces the trade-off $I + H = C$, turning dynamics into the relaxation of multi-information into joint entropy.
 - **Axiomatic selection.** Requiring a pure-state LME origin ($I = C, H = 0$) with positive marginal entropies is impossible under classical Shannon entropy [@Lawrence-origin26], forcing the move to von Neumann entropy and noncommutative probability.
-- **Emergent effective rules.** Without a clock or Hamiltonian in the axioms, entropy time provides an internal clock that uniformises entropy production, and in Gibbs-locked regions an effective Hamiltonian emerges from the modular generator [@Lawrence-hamiltonian26].
+- **Emergent thermodynamics.** Without a clock, temperature, or Hamiltonian in the axioms, entropy time provides an internal clock; Schottky-like entropy uptake produces a *Fisher plateau* where the system spends its internal lifetime; and on the Bell-diagonal moduli space the modular generator factorises as $K(t) = \beta(t) M$, recovering Gibbs states and the Clausius relation $\mathrm{d}S = \mathrm{d}Q/T$ prior to mechanical unitary evolution.
 
 These three preprints are active work in progress. The open question they leave us with is whether quantum-mechanical structure — density matrices, von Neumann entropy, unitary evolution, Gibbs states — is, within the assumptions of the no-barber programme, the unique internally consistent language for a self-governing system.}
 
 \slides{* No-barber principle
 * Information isolation ($I + H = C$)
 * Classical origin obstruction $\to$ von Neumann entropy
-* Emergent clock and effective Hamiltonian}
+* Schottky stalls, Fisher plateau, and conserved Gibbs Hamiltonians}
 
 \speakernotes{Summarise the three papers (framework/GENERIC, origin/quantum necessity, Hamiltonian emergence) as work in progress — the point is that the tautology has mathematical teeth, and it uses the exact exponential-family and Fisher machinery from Weeks 5--6.}
 
