@@ -622,60 +622,34 @@ short, give the slogan: mechanics is the equality case; the second law
 lives in the merges.
 </aside>
 </section>
-<section id="channels-and-capacity" class="slide level2">
-<h2>Channels and Capacity</h2>
+<section id="scaffolding-not-outcomes" class="slide level2">
+<h2>Scaffolding, Not Outcomes</h2>
 </section>
-<section id="two-identities" class="slide level2">
-<h2>Two Identities</h2>
-<p>The chain rule, and mutual information defined from it.</p>
+<section id="chain-rule-mutual-information-capacity"
+class="slide level2">
+<h2>Chain Rule, Mutual Information, Capacity</h2>
+<p>Four results we will need later — stated, not proved today.</p>
 <div>
 <ul>
 <li class="fragment">Chain rule: <span class="math inline">\(H(X,Y) =
-H(X) + H(Y\mid X)\)</span></li>
+H(X) + H(Y|X)\)</span></li>
 <li class="fragment">Mutual information: <span
-class="math inline">\(I(X;Y) = H(X)-H(X\mid Y) =
+class="math inline">\(I(X;Y) = H(X)-H(X|Y) =
 H(X)+H(Y)-H(X,Y)\)</span></li>
-<li class="fragment"><span class="math inline">\(I(X;Y)\ge 0\)</span>,
-with equality iff <span class="math inline">\(X\)</span> and <span
-class="math inline">\(Y\)</span> are independent</li>
+<li class="fragment">Capacity: no rate above <span
+class="math inline">\(C\)</span>; achieving <span
+class="math inline">\(C\)</span> requires the capacity-achieving <span
+class="math inline">\(p(x)\)</span></li>
+<li class="fragment">Data processing: if <span
+class="math inline">\(X\to Y\to Z\)</span> is Markov, <span
+class="math inline">\(I(X;Z)\le I(X;Y)\)</span></li>
 </ul>
 </div>
-</section>
-<section id="what-a-channel-is" class="slide level2">
-<h2>What a Channel Is</h2>
-<p>A channel is a conditional distribution <span
-class="math inline">\(p(y\mid x)\)</span>, used over and over.</p>
-<div>
-<ul>
-<li class="fragment">Send one of <span class="math inline">\(M\)</span>
-messages using <span class="math inline">\(n\)</span> uses of the
-channel</li>
-<li class="fragment">Rate <span class="math inline">\(R =
-\tfrac{1}{n}\log_2 M\)</span> bits per use</li>
-<li class="fragment">Reliable: probability of decoding the wrong message
-<span class="math inline">\(\to 0\)</span> as <span
-class="math inline">\(n\to\infty\)</span></li>
-</ul>
-</div>
-</section>
-<section id="capacity" class="slide level2">
-<h2>Capacity</h2>
-<p><span class="math inline">\(C=\max_{p(x)} I(X;Y)\)</span>, in bits
-per use.</p>
-<div>
-<ul>
-<li class="fragment">No-go: above <span
-class="math inline">\(C\)</span>, the error probability cannot go to
-zero</li>
-<li class="fragment">Achievability: every <span
-class="math inline">\(R&lt;C\)</span> is achievable</li>
-<li class="fragment">The proof picks codes at random: it shows good
-codes exist but does not build one</li>
-<li class="fragment">The maximising <span
-class="math inline">\(p(x)\)</span> says how good codes use the input
-alphabet</li>
-</ul>
-</div>
+<aside class="notes">
+Define <span class="math inline">\(I\)</span> from the chain rule. State
+DPI; do not prove. Proof and the information bottleneck are week 8
+(LO10). Capacity remains this week’s no-go/prescription pair.
+</aside>
 <div class="figure">
 <div id="bsc-capacity-figure" class="figure-frame">
 <object class="svgplot " data="https://mlatcl.github.io/iei/slides/diagrams/ml/bsc-capacity.svg" width="70%" style=" ">
@@ -683,13 +657,8 @@ alphabet</li>
 </div>
 </div>
 <aside class="notes">
-Mutual information of a binary symmetric channel against the input bias,
-for several flip probabilities <span
-class="math inline">\(\epsilon\)</span>. Each curve peaks at a uniform
-input (dots), giving capacity <span
-class="math inline">\(C=1-H_2(\epsilon)\)</span>. At <span
-class="math inline">\(\epsilon=1/2\)</span> the output is independent of
-the input and <span class="math inline">\(C=0\)</span>.
+Mutual information for a binary symmetric channel; capacity is achieved
+at uniform input.
 </aside>
 </section>
 <section id="data-processing-inequality" class="slide level2">
@@ -726,12 +695,24 @@ class="math inline">\(D\)</span> than the observation did.
 </section>
 <section id="good-regulator-overview-1" class="slide level2">
 <h2>Good Regulator Overview</h2>
+<p>{One of his initial contributions was the law of requisite variety.
+It predates Shannon’s entropy, but it can be viewed in entropic terms.
+The variety of a system is its number of distinct states. Simply put,
+the law highlights that a regulating system can only control as many
+elements in the regulated system as it has variety. Or if we have a
+regulator with <span class="math inline">\(2^M\)</span> distinct states
+and a reguland of <span class="math inline">\(2^N\)</span> distinct
+states, we can only control all those states if <span
+class="math inline">\(M=N\)</span>.</p>
 </section>
 <section id="notation-d-s-a-z" class="slide level2">
 <h2>Notation: <span class="math inline">\(D\)</span>, <span
 class="math inline">\(S\)</span>, <span
 class="math inline">\(A\)</span>, <span
 class="math inline">\(Z\)</span></h2>
+<p>The CGF was <span
+class="math inline">\(\psi(\boldsymbol{\theta})\)</span>. After the
+break, <span class="math inline">\(A\)</span> is <em>action</em>.</p>
 <div>
 <ul>
 <li class="fragment"><span class="math inline">\(D\)</span>:
@@ -745,14 +726,6 @@ class="math inline">\(R\)</span>)</li>
 outcome (Ashby’s essential variable)</li>
 </ul>
 </div>
-<aside class="notes">
-Board the four letters once. Classic cybernetics used <span
-class="math inline">\(R\)</span> for the regulator; we use <span
-class="math inline">\(A\)</span> for action so the policy language
-matches Weeks 7–8. The log-partition / CGF is <span
-class="math inline">\(\psi\)</span>, so there is no clash with action.
-Do not prove anything yet.
-</aside>
 </section>
 <section id="two-setups" class="slide level2">
 <h2>Two Setups</h2>
@@ -790,16 +763,10 @@ I(S;D)\)</span> when <span class="math inline">\(A\)</span> only sees
 <span class="math inline">\(S\)</span></li>
 </ul>
 </div>
-<aside class="notes">
-Spend the clock on the diagrams. Cause control reads the disturbance
-before it enters the essential variable; error control corrects after
-the fact. Most modern RL policies are error-controlled on the observed
-state. Week 8 returns to why the simplest optimum factors as a model.
-</aside>
 </section>
 <section id="what-good-means-today" class="slide level2">
 <h2>What “Good” Means Today</h2>
-<p>Success is low entropy in the reguland - with two caveats.</p>
+<p>Success is low entropy in the reguland — with two caveats.</p>
 <div>
 <ul>
 <li class="fragment">Objective sketch: <span
@@ -824,7 +791,6 @@ general intelligence — leave the depth for Week 8.
 </section>
 <section id="requisite-variety" class="slide level2">
 <h2>Requisite Variety</h2>
-<p>Quantity bound, not the structure theorem.</p>
 <div>
 <ul>
 <li class="fragment"><span class="math inline">\(H(Z)\ge
@@ -834,14 +800,10 @@ class="math inline">\(H(A)\)</span> with small <span
 class="math inline">\(I(D;A)\)</span></li>
 <li class="fragment">Ashby: how much regulatory information is
 required</li>
+<li class="fragment">GRT (Week 8): how that information may be
+structured</li>
 </ul>
 </div>
-<aside class="notes">
-One slide. Same <span class="math inline">\(A\)</span> and <span
-class="math inline">\(Z\)</span> as the diagrams. Perfect regulation
-<span class="math inline">\(H(Z)=0\)</span> forces <span
-class="math inline">\(I(D;A)=H(D)\)</span> under the usual bound.
-</aside>
 </section>
 <section id="existence-and-two-caveats" class="slide level2">
 <h2>Existence and Two Caveats</h2>
@@ -1137,18 +1099,15 @@ C\)</span> forbid, and what does DPI state?</li>
 <ul>
 <li class="fragment">Worksheet 4 due 1 December, before Quiz 4</li>
 <li class="fragment">Quiz 4: first ten minutes of Week 8</li>
-<li class="fragment">Week 8: limits synthesis; no-barber <span
-class="math inline">\(\to\)</span> quantum motivation; course close</li>
+<li class="fragment">Week 8: <em>The Inaccessible Game</em>; no-barber
+<span class="math inline">\(\to\)</span> origin obstruction; course
+close</li>
 </ul>
 </div>
 </section>
 <section id="further-reading" class="slide level2 scrollable">
 <h2 class="scrollable">Further Reading</h2>
 <ul>
-<li><p>noisy channel coding / capacity of <span class="citation"
-data-cites="Shannon-mathematical48">Shannon (1948)</span></p></li>
-<li><p>Chapter 7 of <span class="citation"
-data-cites="Cover:elements91">Cover and Thomas (1991)</span></p></li>
 <li><p>the Good Regulator Theorem of <span class="citation"
 data-cites="Conant-Ashby70">Conant and Ashby (1970)</span></p></li>
 <li><p>requisite variety; Shannon form of <span class="citation"
@@ -1187,15 +1146,6 @@ London.
 Conant, R.C., Ashby, W.R., 1970. Every good regulator of a system must
 be a model of that system. International Journal of Systems Science 1,
 89–97.
-</div>
-<div id="ref-Cover:elements91" class="csl-entry" role="listitem">
-Cover, T.M., Thomas, J.A., 1991. Elements of information theory. Wiley,
-New York.
-</div>
-<div id="ref-Shannon-mathematical48" class="csl-entry" role="listitem">
-Shannon, C.E., 1948. A mathematical theory of communication. The Bell
-System Technical Journal 27, 379–423. <a
-href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a>
 </div>
 </div>
 </section>

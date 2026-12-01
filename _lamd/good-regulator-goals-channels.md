@@ -111,7 +111,7 @@ reading:
 
 \blocktime{18}{Good Regulator overview: $D$,$S$,$A$,$Z$; $\min H(Z)$; existence slogan; caveats}
 
-\notes{Week 6 reached only a two-minute W4 pointer. Today is the first live $D,S,A,Z$ overview: diagrams, $\min H(Z)$, existence of a deterministic $H(A\mid S)=0$ policy named (not proved via $g(\alpha)$), and both caveats. Week 8 will *not* re-prove Conant--Ashby; it moves to limits synthesis and quantum motivation.}
+\notes{Week 6 reached only a two-minute W4 pointer. Today is the first live $D,S,A,Z$ overview: diagrams, $\min H(Z)$, existence of a deterministic $H(A\mid S)=0$ policy named (not proved via $g(\alpha)$), and both caveats. Week 8 will *not* re-prove Conant--Ashby; after Quiz 4 it moves to *The Inaccessible Game* (no-barber / origin obstruction) and course close.}
 
 \include{_information/includes/good-regulator-overview.md}
 
@@ -185,12 +185,12 @@ The second term is the goal: writing $r=-\log(\mathrm{d}\nu/\mathrm{d}\lambda)$ 
 
 \subsection{After This Lecture}
 
-\notes{No class test today. Quiz 4 is 1 December at the start of lecture 8: Weeks 6--7 as delivered (Fisher from Week 6; GRT overview / goal measure / Shannon / DPI from today). Week 8 after the quiz is unassessed: short limits synthesis, then no-barber motivation for von Neumann / quantum information, then course close.}
+\notes{No class test today. Quiz 4 is 1 December at the start of lecture 8: Weeks 6--7 (Fisher from Week 6; GRT overview / goal measure / Shannon / DPI from today). Week 8 after the quiz is unassessed research: *The Inaccessible Game* — no-barber / Lawvere, information isolation, constrained ascent, classical origin obstruction, then von Neumann — then course close.}
 
 \slidesincremental{
 * Worksheet 4 due 1 December, before Quiz 4
 * Quiz 4: first ten minutes of Week 8
-* Week 8: limits synthesis; no-barber $\to$ quantum motivation; course close
+* Week 8: *The Inaccessible Game*; no-barber $\to$ origin obstruction; course close
 }
 
 \notes{**Delivery note (24 November 2026).** Clocks from the Whisper SRT of the Panopto recording (recording 00:00 is about 10:00). The first six minutes are room noise and ASR loops; usable speech starts about 00:07. Order as spoken: an opening on why the worksheets are open-ended; Quiz 3 feedback; the Worksheet 3 review (equal-numbers membrane argument, Liouville with the pendulum cloud and the coarse cells, the gate in phase space, reversible gates and the demon's record, detailed balance versus stationarity, the trapdoor, the circularity warning, how the submissions were prompted); break; data-processing inequality and Shannon capacity, told in words from the board; Good Regulator overview; the goal measure. The gate-as-channel slides were not shown; the link to the demon was spoken in two sentences. The proof of the DPI, its form for distributions and the KL-decay account were not covered. The capacity plot on screen was the earlier version, which showed a negative mutual information; the slide has since been regenerated. The Good Regulator block absorbed a long account of Ashby's group and homeostasis, a digression on teaching-led research, error- versus cause-controlled regulation (the travelator example), the dark-room problem, and two questions on whether requisite variety holds for both diagrams and on what separates $D$ from $S$ (a category-theoretic reading was floated, not developed). The goal measure was reached in the last six minutes: base measure $\lambda$, goal $\nu\ll\lambda$, reward as minus the log Radon--Nikodym derivative, and a quadratic reward as a Gaussian goal measure. The coarse-graining reading of reward (cell volumes, one good state in ten, requisite variety for coarse goals), the RL-recovery slide and the define-this-week slide were not reached. They are the opening of the Good Regulator material in the next treatment.
