@@ -292,6 +292,101 @@ idea is to create a game where you’re not appealing to any structure
 outside the game.
 </aside>
 </section>
+<section id="lawvere-diagonalisation" class="slide level2">
+<h2>Lawvere Diagonalisation</h2>
+<p><strong>Impossibility results sharing a structure:</strong></p>
+<ul>
+<li>Russell’s paradox</li>
+<li>Cantor’s theorem</li>
+<li>Gödel incompleteness</li>
+<li>Turing’s halting problem</li>
+<li>Tarski’s undefinability</li>
+</ul>
+<p><em>Unified by Lawvere diagonalisation</em> <span class="citation"
+data-cites="Lawvere-diagonal69">(Lawvere, 1969)</span></p>
+</section>
+<section id="the-five-move-recipe" class="slide level2">
+<h2>The Five-Move Recipe</h2>
+<p><strong>Lawvere’s Five-Move Recipe:</strong></p>
+<ol type="1">
+<li>Rules: operations from inputs to outputs</li>
+<li>Universal evaluator: run any rule on any input</li>
+<li>Internalise syntax: rules can reference all operations</li>
+<li>Self-application: rules can serve as their own input</li>
+<li>Twist: negate or complement outputs</li>
+</ol>
+<p><em>When all five hold: contradiction is derivable</em></p>
+</section>
+<section id="the-barber-paradox-as-lawvere-diagonalisation"
+class="slide level2">
+<h2>The Barber Paradox as Lawvere Diagonalisation</h2>
+<p><strong>Barber as Lawvere:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Barber interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rules</td>
+<td>shaving rules <span class="math inline">\(R\)</span></td>
+</tr>
+<tr class="even">
+<td>Evaluator</td>
+<td><span class="math inline">\(\text{shaves}((R,p),q)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Internalisation</td>
+<td>each person <span class="math inline">\(p\)</span> carries rule
+<span class="math inline">\(R_p\)</span></td>
+</tr>
+<tr class="even">
+<td>Self-application</td>
+<td><span class="math inline">\(R_p(p)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Twist</td>
+<td><span class="math inline">\(T(p) = \neg R_p(p)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\Rightarrow\)</span> contradiction: <span
+class="math inline">\(\text{shaves}(B,b) =
+\neg\text{shaves}(B,b)\)</span></p>
+</section>
+<section id="blocking-diagonalisation-by-blocking-copying"
+class="slide level2">
+<h2>Blocking Diagonalisation by Blocking Copying</h2>
+<p><strong>Blocking the Construction:</strong></p>
+<p>Self-application requires <em>cloning</em>: <span
+class="math display">\[\Delta : A \to A \times A, \quad \Delta(a) =
+(a,a)\]</span></p>
+<ul>
+<li><strong>Cartesian category</strong>: canonical <span
+class="math inline">\(\Delta\)</span> exists — Lawvere diagonalisation
+possible</li>
+<li><strong>Symmetric monoidal category</strong>: no canonical <span
+class="math inline">\(\Delta\)</span> — self-application step fails</li>
+</ul>
+<p><em>Removing free copying blocks the diagonal construction</em></p>
+</section>
+<section id="linear-logic-and-no-cloning" class="slide level2">
+<h2>Linear Logic and No-Cloning</h2>
+<p><strong>Two programmes that block copying:</strong></p>
+<p><strong>Linear logic</strong> <span class="citation"
+data-cites="Girard-linear87">(Girard, 1987)</span>: * Assumptions are
+resources — can’t duplicate freely * Cartesian <span
+class="math inline">\(\to\)</span> symmetric monoidal</p>
+<p><strong>Quantum probability (no-cloning)</strong>: * No canonical
+<span class="math inline">\(A \to A \otimes A\)</span> for unknown
+states * Noncommutative <span
+class="math inline">\(C^*\)</span>-algebras replace Boolean event
+spaces</p>
+<p><em>Both satisfy the no-barber constraint for independent
+reasons</em></p>
+</section>
 <section id="baez-fritz-leinster-characterization-of-information-loss"
 class="slide level2">
 <h2>Baez-Fritz-Leinster Characterization of Information Loss</h2>
@@ -636,13 +731,17 @@ equivalent if they have the same entropy, you get a poset of entropy
 levels, which embeds totally ordered in the non-negative reals.
 </aside>
 </section>
-<section id="dynamics-from-week-6s-geometry" class="slide level2">
-<h2>Dynamics from Week 6’s Geometry</h2>
+<section id="dynamics-from-weeks-56-maxent-and-fisher-geometry"
+class="slide level2">
+<h2>Dynamics from Weeks 5–6: MaxEnt and Fisher Geometry</h2>
 <aside class="notes">
-Direct callback to Week 6 on the board: we already proved <span
+Direct callback to Weeks 5 and 6 on the board: in Week 5 we used
+Lagrange multipliers to maximise <span class="math inline">\(H\)</span>
+under moment constraints; in Week 6 we proved <span
 class="math inline">\(H = \psi - \theta\cdot\eta\)</span> and <span
 class="math inline">\(\nabla^{\mathrm{nat}} H = -\theta\)</span>. Here
-we see what happens when you constrain that flow to preserve <span
+we apply the same Lagrange-multiplier move to the rate of entropy
+ascent, constraining the flow to preserve <span
 class="math inline">\(\sum_i h_i = C\)</span>.
 </aside>
 </section>
@@ -746,6 +845,41 @@ Its <span class="math inline">\(\boldsymbol{\theta}\)</span>-dependence,
 when you differentiate, generates an antisymmetric term in the
 linearised dynamics. That antisymmetric term is what becomes the
 reversible Hamiltonian dynamics.
+</aside>
+</section>
+<section id="from-static-maxent-to-constrained-ascent"
+class="slide level2">
+<h2>From Static MaxEnt to Constrained Ascent</h2>
+<p><strong>Week 5 — Static MaxEnt under constraints:</strong></p>
+<ul>
+<li>Maximise <span class="math inline">\(H(p)\)</span> subject to linear
+moments <span class="math inline">\(\mathbb{E}[f_k] =
+\mu_k\)</span></li>
+<li>Static Lagrange multipliers <span
+class="math inline">\(\boldsymbol{\lambda} =
+-\boldsymbol{\theta}\)</span> fix an equilibrium state</li>
+</ul>
+<p><strong>Here — Dynamical constrained ascent:</strong></p>
+<ul>
+<li>Maximise <span
+class="math inline">\(\mathrm{d}H/\mathrm{d}\tau\)</span> subject to
+<span class="math inline">\(\sum_i h_i(\boldsymbol{\theta}) =
+C\)</span></li>
+<li>State-dependent Lagrange multiplier <span
+class="math inline">\(\nu(\boldsymbol{\theta})\)</span> keeps the flow
+on the constraint surface</li>
+<li>Its <span
+class="math inline">\(\boldsymbol{\theta}\)</span>-dependence seeds the
+reversible (antisymmetric) sector</li>
+</ul>
+<aside class="notes">
+Tie this explicitly back to Week 5’s board derivation of MaxEnt. Same
+Lagrange-multiplier logic, two differences: we constrain the
+<em>rate</em> of entropy increase rather than a single static state, and
+the constraint <span class="math inline">\(\sum_i h_i = C\)</span> is
+nonlinear in <span class="math inline">\(\boldsymbol{\theta}\)</span>,
+so <span class="math inline">\(\nu(\boldsymbol{\theta})\)</span> varies
+with state and produces the reversible part.
 </aside>
 </section>
 <section id="generic-like-structure" class="slide level2">
@@ -1204,6 +1338,11 @@ Baez, J.C., Fritz, T., Leinster, T., 2011. A characterization of entropy
 in terms of information loss. Entropy 13, 1945–1957. <a
 href="https://doi.org/10.3390/e13111945">https://doi.org/10.3390/e13111945</a>
 </div>
+<div id="ref-Girard-linear87" class="csl-entry" role="listitem">
+Girard, J.-Y., 1987. Linear logic. Theoretical Computer Science 50,
+1–101. <a
+href="https://doi.org/10.1016/0304-3975(87)90045-4">https://doi.org/10.1016/0304-3975(87)90045-4</a>
+</div>
 <div id="ref-Jackson-munchkin01" class="csl-entry" role="listitem">
 Jackson, S., 2001. <a
 href="https://munchkin.game/gameplay/rules/">Munchkin</a>. Steve Jackson
@@ -1212,6 +1351,12 @@ Games.
 <div id="ref-Lawrence-origin26" class="csl-entry" role="listitem">
 Lawrence, N.D., 2026. The origin of the inaccessible game. <a
 href="https://doi.org/10.48550/arXiv.2601.12576">https://doi.org/10.48550/arXiv.2601.12576</a>
+</div>
+<div id="ref-Lawvere-diagonal69" class="csl-entry" role="listitem">
+Lawvere, F.W., 1969. Diagonal arguments and cartesian closed categories,
+in: Category Theory, Homology Theory and Their Applications II, Lecture
+Notes in Mathematics. Springer, Berlin, pp. 134–145. <a
+href="https://doi.org/10.1007/BFb0080769">https://doi.org/10.1007/BFb0080769</a>
 </div>
 <div id="ref-Parzygnat-functorial22" class="csl-entry" role="listitem">
 Parzygnat, A.J., 2022. <a

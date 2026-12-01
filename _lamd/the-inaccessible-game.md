@@ -92,7 +92,7 @@ reading:
 
 \subsection{From the Course to Active Research}
 
-\blocktime{35}{No-barber principle, Baez axioms, and information isolation ($I + H = C$)}
+\blocktime{35}{No-barber principle, Lawvere diagonalisation, Baez axioms, and information isolation ($I + H = C$)}
 
 \notes{With Quiz 4 done, there is no further assessed material in the module. That frees us to ask where the tools you have built this term actually lead when pushed to their foundations. Over the last seven weeks we have assembled:
 
@@ -118,6 +118,8 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 
 \include{_information-game/includes/no-barber-principle.md}
 
+\include{_maths/includes/lawvere-diagonalisation.md}
+
 \include{_information-game/includes/baez-information-loss-axioms.md}
 
 \include{_information-game/includes/inaccessible-game-set-up.md}
@@ -138,17 +140,36 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 
 \blocktime{10}{Break}
 
-\subsection{Dynamics from Week 6's Geometry}
+\subsection{Dynamics from Weeks 5--6: MaxEnt and Fisher Geometry}
 
 \blocktime{45}{Constrained entropy ascent, classical origin obstruction, quantum geometry, and emergence}
 
-\notes{In Week 6 we derived the exponential family from Jaynes' MaxEnt: $\psi(\boldsymbol{\theta}) = \log Z(-\boldsymbol{\theta})$, moment parameters $\boldsymbol{\eta} = \nabla\psi$, Fisher information $G = \nabla^2\psi = \mathrm{Cov}[T]$, entropy $H(\boldsymbol{\theta}) = \psi(\boldsymbol{\theta}) - \boldsymbol{\theta}\cdot\boldsymbol{\eta}$, and the natural gradient of entropy $\nabla^{\mathrm{nat}} H = G^{-1}\nabla_{\boldsymbol{\theta}} H = -\boldsymbol{\theta}$. We now put that exact geometry to work: instead of unconstrained steepest ascent $\dot{\boldsymbol{\theta}} = -\boldsymbol{\theta}$, we project the flow onto the information-isolation surface $\sum_i h_i = C$.}
+\notes{In Week 5 we maximised Shannon entropy $H(p)$ subject to moment constraints via Lagrange multipliers ($\boldsymbol{\theta} = -\boldsymbol{\lambda}$), deriving the exponential family. In Week 6 we developed its geometry: $\psi(\boldsymbol{\theta}) = \log Z(-\boldsymbol{\theta})$, moment parameters $\boldsymbol{\eta} = \nabla\psi$, Fisher information $G = \nabla^2\psi = \mathrm{Cov}[T]$, entropy $H(\boldsymbol{\theta}) = \psi(\boldsymbol{\theta}) - \boldsymbol{\theta}\cdot\boldsymbol{\eta}$, and the natural gradient of entropy $\nabla^{\mathrm{nat}} H = G^{-1}\nabla_{\boldsymbol{\theta}} H = -\boldsymbol{\theta}$. We now put both moves to work together: instead of static MaxEnt or unconstrained steepest ascent $\dot{\boldsymbol{\theta}} = -\boldsymbol{\theta}$, we enforce the information-isolation constraint $\sum_i h_i = C$ dynamically with a Lagrange multiplier $\nu(\tau)$.}
 
-\speakernotes{Direct callback to Week 6 on the board: we already proved $H = \psi - \theta\cdot\eta$ and $\nabla^{\mathrm{nat}} H = -\theta$. Here we see what happens when you constrain that flow to preserve $\sum_i h_i = C$.}
+\speakernotes{Direct callback to Weeks 5 and 6 on the board: in Week 5 we used Lagrange multipliers to maximise $H$ under moment constraints; in Week 6 we proved $H = \psi - \theta\cdot\eta$ and $\nabla^{\mathrm{nat}} H = -\theta$. Here we apply the same Lagrange-multiplier move to the rate of entropy ascent, constraining the flow to preserve $\sum_i h_i = C$.}
 
 \include{_information-game/includes/axiomatically-distinguished-trajectory.md}
 
 \include{_information-game/includes/constrained-entropy-ascent.md}
+
+\newslide{From Static MaxEnt to Constrained Ascent}
+
+\notes{Notice how this mirrors and extends Week 5's MaxEnt under constraints. In Week 5 we maximised $H(p)$ subject to linear moment constraints $\mathbb{E}[f_k] = \mu_k$: the static Lagrange multipliers $\lambda_k$ fixed a single equilibrium distribution in the exponential family ($\boldsymbol{\theta} = -\boldsymbol{\lambda}$, with $\lambda = \beta$ for mean energy). Here we apply the same Lagrange-multiplier construction dynamically: at every point on the exponential family we maximise the *rate* of entropy ascent $\mathrm{d}H/\mathrm{d}\tau$ subject to the nonlinear constraint $\sum_i h_i(\boldsymbol{\theta}) = C$. Because that constraint is nonlinear in $\boldsymbol{\theta}$, the Lagrange multiplier $\nu(\boldsymbol{\theta})$ varies along the trajectory — and it is precisely this state-dependence that generates the antisymmetric, reversible sector when we linearise.}
+
+\slides{
+**Week 5 — Static MaxEnt under constraints:**
+
+* Maximise $H(p)$ subject to linear moments $\mathbb{E}[f_k] = \mu_k$
+* Static Lagrange multipliers $\boldsymbol{\lambda} = -\boldsymbol{\theta}$ fix an equilibrium state
+
+**Here — Dynamical constrained ascent:**
+
+* Maximise $\mathrm{d}H/\mathrm{d}\tau$ subject to $\sum_i h_i(\boldsymbol{\theta}) = C$
+* State-dependent Lagrange multiplier $\nu(\boldsymbol{\theta})$ keeps the flow on the constraint surface
+* Its $\boldsymbol{\theta}$-dependence seeds the reversible (antisymmetric) sector
+}
+
+\speakernotes{Tie this explicitly back to Week 5's board derivation of MaxEnt. Same Lagrange-multiplier logic, two differences: we constrain the *rate* of entropy increase rather than a single static state, and the constraint $\sum_i h_i = C$ is nonlinear in $\boldsymbol{\theta}$, so $\nu(\boldsymbol{\theta})$ varies with state and produces the reversible part.}
 
 \include{_information-game/includes/generic-like-structure.md}
 
