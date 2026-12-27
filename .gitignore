@@ -75,6 +75,14 @@ Gemfile.lock
 # Combined ScanSnap of in-class scripts / reflections (handwritten names).
 # Per-student copies live under _marking/*/submissions/ (ignored below).
 assessments/*-quiz.pdf
+assessments/*handwritten*.pdf
+
+# Student submissions saved at the top level (file names contain CRSids).
+/[Ll]172_*
+
+# Links to class recordings and transcripts held outside the repo.
+/_recordings
+/_transcripts
 
 # Local marking: student submissions, scores, and class list (PII).
 # Keep _marking/**/_referia.yml tracked; ignore everything else under _marking/.
