@@ -4,7 +4,7 @@
 # paper scripts. Per-question answers load from answer_key.yml (gitignored
 # under _marking/**) and interleave with each mark slider on the review pane.
 # Script scans: submissions/L172_<crsid>_week2_quiz.pdf
-# Burst from assessments/2026-10-20_L172-information-entropy-and-intelligence-week-2-quiz.pdf
+# Burst from the combined scan in files/
 # (2 pages each, students.csv order, skipping anyone with no script).
 #
 # Serve from this directory:

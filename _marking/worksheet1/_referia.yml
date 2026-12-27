@@ -3,7 +3,7 @@
 # Inherits the cohort from ../students. Dialogues are joined from
 # submissions/*_dialogue.md (frontmatter + body). Reflection scans are
 # L172_<crsid>_worksheet1_reflection.pdf under submissions/. Hand-ins
-# burst from assessments/2026-10-20_l172_handwritten-reflections.pdf
+# burst from the combined scan in files/
 # (2 pages each).
 #
 # Serve from this directory:

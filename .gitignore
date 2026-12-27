@@ -33,11 +33,9 @@ __pycache__/
 # Ignore node_modules if any JS tooling is used
 node_modules/
 
-# Quiz question pools and their generators stay OUT of git (instructor-only).
-# Keep assessments/quiz-banks/README.md tracked; ignore the YAML pools.
+# Local assessment files
 assessments/quiz-banks/*.yaml
 scripts/quiz_banks/build_banks.py
-# Drawn Moodle sittings (export from quiz-banks tooling)
 assessments/generated/
 
 # LaMD intermediate build artefacts (maketalk) under _lamd/
@@ -68,24 +66,11 @@ Gemfile.lock
 !.github/
 !.github/**
 
-# Local instructor admin (class list, enrolment email, ACS reminders).
-# Covered by .* above; listed explicitly so the convention is obvious.
-# .admin/
-
-# Combined ScanSnap of in-class scripts / reflections (handwritten names).
-# Per-student copies live under _marking/*/submissions/ (ignored below).
+# Local files
+_private/
 assessments/*-quiz.pdf
-assessments/*handwritten*.pdf
 
-# Student submissions saved at the top level (file names contain CRSids).
-/[Ll]172_*
-
-# Links to class recordings and transcripts held outside the repo.
-/_recordings
-/_transcripts
-
-# Local marking: student submissions, scores, and class list (PII).
-# Keep _marking/**/_referia.yml tracked; ignore everything else under _marking/.
+# Only the config files under _marking/ are tracked
 _marking/**
 !_marking/**/
 !_marking/**/_referia.yml
