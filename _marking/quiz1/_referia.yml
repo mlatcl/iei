@@ -7,8 +7,8 @@
 # Burst from the combined scan in files/
 # (2 pages each, students.csv order, skipping anyone with no script).
 #
-# Serve from this directory:
-#   referia serve --root ~/mlatcl/iei/_marking/quiz1
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 strict_columns: false
@@ -55,7 +55,7 @@ inherit:
 # Per-question fields (q1…q10) so review can interleave answer + mark.
 constants:
   type: yaml
-  directory: .
+  directory: ../../_private/marking/quiz1
   filename: answer_key.yml
   index: key
 
@@ -83,7 +83,7 @@ mapping:
 output:
   index: crsid
   type: csv
-  directory: info
+  directory: ../../_private/marking/quiz1/info
   filename: quiz1_scores.csv
   header: 0
   columns:
@@ -134,10 +134,10 @@ combinator:
       {{ a1 | plus: a2 | plus: a3 | plus: a4 | plus: a5 | plus: a6 | plus: a7 | plus: a8 | plus: a9 | plus: a10 }}
 
 localpdf:
-  - directory: submissions
+  - directory: ../../_private/marking/quiz1/submissions
     name: script
     liquid: "L172_{{crsid}}_week2_quiz.pdf"
-  - directory: files
+  - directory: ../../_private/marking/quiz1/files
     name: paper
     liquid: "L172_week2_quiz.pdf"
 

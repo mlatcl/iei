@@ -4,8 +4,8 @@
 # submissions/*_dialogue.md (frontmatter + body). Reflection scans are
 # L172_<crsid>_worksheet2_reflection.pdf under submissions/.
 #
-# Serve from this directory:
-#   referia serve --root ~/mlatcl/iei/_marking/worksheet2
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 strict_columns: false
@@ -82,7 +82,7 @@ additional:
     how: left
     normalize: casefold
     source:
-      - directory: submissions
+      - directory: ../../_private/marking/worksheet2/submissions
         glob: "*_dialogue.md"
     fields:
       - crsid
@@ -101,14 +101,14 @@ additional:
   - type: csv
     index: crsid
     filename: worksheet2_llm_topics.csv
-    directory: info
+    directory: ../../_private/marking/worksheet2/info
     header: 0
     how: left
 
 output:
   index: crsid
   type: csv
-  directory: info
+  directory: ../../_private/marking/worksheet2/info
   filename: worksheet2_scores.csv
   header: 0
   columns:
@@ -134,7 +134,7 @@ scored:
   field: "Overall Comment"
 
 localpdf:
-  - directory: submissions
+  - directory: ../../_private/marking/worksheet2/submissions
     name: reflection
     liquid: "L172_{{crsid}}_worksheet2_reflection.pdf"
 

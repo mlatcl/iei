@@ -4,9 +4,8 @@
 # inline_list plus a viewer table of totals / mean. Does not write marks —
 # edit scores in the quiz2 marking config.
 #
-# Serve from this directory or the course root:
-#   referia serve --root ~/mlatcl/iei/_marking/quiz2-summary
-#   referia serve --root ~/mlatcl/iei  → open via L172 — marking
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 strict_columns: false
@@ -40,12 +39,12 @@ input:
     - type: csv
       index: crsid
       filename: students.csv
-      directory: ../students
+      directory: ../../_private/marking/students
       header: 0
     - type: csv
       index: crsid
       filename: quiz2_scores.csv
-      directory: ../quiz2/info
+      directory: ../../_private/marking/quiz2/info
       header: 0
       how: left
   compute:
@@ -166,7 +165,7 @@ output:
   type: yaml
   index: crsid
   filename: quiz2-summary.yml
-  directory: ./info
+  directory: ../../_private/marking/quiz2-summary/info
   columns:
     - noted
     - emailSent
@@ -179,7 +178,7 @@ viewer:
   - liquid: |
       ## Quiz 2 — score summary
 
-      Marks from [`quiz2/info/quiz2_scores.csv`](../quiz2/info/quiz2_scores.csv).
+      Marks from [`quiz2/info/quiz2_scores.csv`](../../_private/marking/quiz2/info/quiz2_scores.csv).
       Edit individual papers in **L172 — Quiz 2 marking**.
       After marking, use **Reload scores** here (browser refresh keeps the old CSV in memory).
 

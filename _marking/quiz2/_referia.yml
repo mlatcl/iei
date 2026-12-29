@@ -2,11 +2,11 @@
 #
 # Inherits the cohort from ../students. Tick Correct if right (hides
 # answer widgets); if wrong, record matching letters / blank / ticks.
-# Answer key: answer_key.yml (gitignored under _marking/**).
+# Answer key: answer_key.yml (in _private/marking/).
 # Script scans: submissions/L172_<crsid>_week4_quiz.pdf
 #
-# Serve from this directory:
-#   referia serve --root ~/mlatcl/iei/_marking/quiz2
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 strict_columns: false
@@ -54,7 +54,7 @@ inherit:
 # Review shows them via {{ q1 }}…{{ q10 }}; do not put "exactly a+b" in this file.
 constants:
   type: yaml
-  directory: .
+  directory: ../../_private/marking/quiz2
   filename: answer_key.yml
   index: key
 
@@ -121,7 +121,7 @@ mapping:
 output:
   index: crsid
   type: csv
-  directory: info
+  directory: ../../_private/marking/quiz2/info
   filename: quiz2_scores.csv
   header: 0
   columns:
@@ -240,10 +240,10 @@ combinator:
       {% assign t = 0 %}{% assign a = q1Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q2Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q3Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q4Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q5Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q6Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q7Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q8Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q9Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{% assign a = q10Score | append: "" | strip | downcase %}{% if a == "1" or a == "1.0" or a == "true" or a == "yes" %}{% assign t = t | plus: 1 %}{% endif %}{{ t }}
 
 localpdf:
-  - directory: submissions
+  - directory: ../../_private/marking/quiz2/submissions
     name: script
     liquid: "L172_{{crsid}}_week4_quiz.pdf"
-  - directory: files
+  - directory: ../../_private/marking/quiz2/files
     name: paper
     liquid: "L172_week4_quiz.pdf"
 

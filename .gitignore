@@ -36,7 +36,7 @@ node_modules/
 # Local assessment files
 assessments/quiz-banks/*.yaml
 scripts/quiz_banks/build_banks.py
-assessments/generated/
+assessments/generated
 
 # LaMD intermediate build artefacts (maketalk) under _lamd/
 # Keep sources (*.md), _lamd.yml, compile.sh, lectures.csv, worksheets.csv tracked.
@@ -67,7 +67,7 @@ Gemfile.lock
 !.github/**
 
 # Local files
-_private/
+_private
 assessments/*-quiz.pdf
 
 # Only the config files under _marking/ are tracked

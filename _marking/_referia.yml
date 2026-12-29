@@ -3,9 +3,8 @@
 # and worksheet/quiz marking tasks under this directory. Week 4 configs are
 # present; Week 6 / 8 quizzes appear when their `_referia.yml` is added.
 #
-# Serve from course root (preferred) or here:
-#   referia serve --root ~/mlatcl/iei
-#   referia serve --root ~/mlatcl/iei/_marking
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 title: "L172 — marking"
@@ -137,4 +136,4 @@ viewer:
       show up here without changing this file.
 
       Serve from the course root so links resolve:
-      `referia serve --root ~/mlatcl/iei` → open **L172 — marking**.
+      `referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private` → open **L172 — marking**.

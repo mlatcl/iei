@@ -7,7 +7,7 @@
 #   ghub.branch: gh-pages
 #
 # Serve from this directory, e.g.:
-#   referia serve --root ~/mlatcl/iei
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 title: "IEI — lectures & worksheets"

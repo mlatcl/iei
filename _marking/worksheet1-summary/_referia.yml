@@ -4,9 +4,8 @@
 # One-screen inline_list plus a viewer table of totals / mean. Does not
 # write marks — edit scores in the worksheet1 marking config.
 #
-# Serve from this directory or the course root:
-#   referia serve --root ~/mlatcl/iei/_marking/worksheet1-summary
-#   referia serve --root ~/mlatcl/iei  → open via L172 — marking
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 strict_columns: false
@@ -41,12 +40,12 @@ input:
     - type: csv
       index: crsid
       filename: students.csv
-      directory: ../students
+      directory: ../../_private/marking/students
       header: 0
     - type: csv
       index: crsid
       filename: worksheet1_scores.csv
-      directory: ../worksheet1/info
+      directory: ../../_private/marking/worksheet1/info
       header: 0
       how: left
   compute:
@@ -147,7 +146,7 @@ output:
   type: yaml
   index: crsid
   filename: worksheet1-summary.yml
-  directory: ./info
+  directory: ../../_private/marking/worksheet1-summary/info
   columns:
     - noted
     - emailSent
@@ -160,7 +159,7 @@ viewer:
   - liquid: |
       ## Worksheet 1 — score summary
 
-      Marks from [`worksheet1/info/worksheet1_scores.csv`](../worksheet1/info/worksheet1_scores.csv).
+      Marks from [`worksheet1/info/worksheet1_scores.csv`](../../_private/marking/worksheet1/info/worksheet1_scores.csv).
       Edit individual scripts in **L172 — Worksheet 1 marking**.
       After marking, use **Reload scores** here (browser refresh keeps the old CSV in memory).
       **15 marks** (curiosity 5 + skepticism 5 + reflection 5).

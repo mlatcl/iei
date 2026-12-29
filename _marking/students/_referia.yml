@@ -1,12 +1,11 @@
 # L172 class list — shared by worksheet/quiz marking via inherit.
-# Source of truth for enrolment names / CRSids. Keep in sync with .admin/students.csv.
+# Source of truth for enrolment names / CRSids. Keep in sync with the local class list.
 #
 # One-screen directory-style list (inline_list): every student visible; edit
 # fields in place and Save. Worksheets ignore display/review from this file.
 #
-# Serve from course root or here:
-#   referia serve --root ~/mlatcl/iei
-#   referia serve --root ~/mlatcl/iei/_marking/students
+# Serve from the course root (student files are in _private/marking/):
+#   referia serve --root ~/mlatcl/iei --project-root ~/mlatcl/iei/_private
 
 referia_config_version: 2
 strict_columns: false
@@ -39,8 +38,8 @@ input:
   type: csv
   filename: students.csv
   # Relative to each config's directory. From students/ and from
-  # worksheet1/ this resolves to _marking/students/ (an inherit-allowed root).
-  directory: ../students
+  # worksheet1/ this resolves to _private/marking/students/.
+  directory: ../../_private/marking/students
   header: 0
   compute:
     - field: Name
@@ -79,7 +78,7 @@ input:
 output:
   index: crsid
   type: csv
-  directory: .
+  directory: ../../_private/marking/students
   filename: students.csv
   header: 0
   columns:
