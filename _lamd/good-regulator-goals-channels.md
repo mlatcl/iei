@@ -65,10 +65,14 @@ reading:
 \sessionlength{110}
 
 \notes{
+**Time plan (for 2027).**
+
 \timeplan
 }
 
-\blocktime{13}{Quiz 3 debrief}
+\blocktime{9}{Why open-ended worksheets; plan for the day; preview of goal measure and Ashby}
+
+\blocktime{5}{Quiz 3 feedback (missing measure; MaxEnt; the minus sign in the grouping identity)}
 
 \include{includes/week7-homework-debrief.md}
 
@@ -76,7 +80,7 @@ reading:
 
 \subsection{Submission Review}
 
-\blocktime{18}{W3 review (Liouville / detailed balance / trapdoor; habits); flag W4}
+\blocktime{13}{Worksheet 3 review: membrane argument; Liouville; the gate in phase space}
 
 \include{includes/week7-maxwell-review.md}
 
@@ -84,7 +88,7 @@ reading:
 
 \subsection{Shannon Capacity and DPI}
 
-\blocktime{25}{Gate as a channel; Shannon $R\le C$; DPI statement and moral}
+\blocktime{11}{Data-processing inequality; Shannon capacity; Gallager codes; DPI statement and sufficient statistic}
 
 \notes{The Liouville block ended with Maxwell's gate merging four regions of phase space into two. That picture is already a channel, and it carries us straight into Shannon's capacity and the data-processing inequality. Live today: the gate as a channel, what capacity is, and the statement and moral of the DPI. The DPI proof, its form for distributions, and the KL-decay account of the second law are in the notes overflow below.}
 
@@ -109,11 +113,13 @@ reading:
 
 \subsection{Good Regulator Overview}
 
-\blocktime{18}{Good Regulator overview: $D$,$S$,$A$,$Z$; $\min H(Z)$; existence slogan; caveats}
+\blocktime{23}{Good Regulator: $D$, $S$, $A$, $Z$; Ashby; error versus cause control; dark room; requisite variety}
 
 \notes{Week 6 reached only a two-minute W4 pointer. Today is the first live $D,S,A,Z$ overview: diagrams, $\min H(Z)$, existence of a deterministic $H(A\mid S)=0$ policy named (not proved via $g(\alpha)$), and both caveats. Week 8 will *not* re-prove Conant--Ashby; after Quiz 4 it moves to *The Inaccessible Game* (no-barber / origin obstruction) and course close.}
 
 \include{_information/includes/good-regulator-overview.md}
+
+\blocktime{6}{$D$ versus $S$; no time index; the slogan; the weak sense of model}
 
 \newslide{Existence and Two Caveats}
 
@@ -131,7 +137,7 @@ reading:
 
 \subsection{Goals as Radon--Nikodym}
 
-\blocktime{28}{Goal measure / Radon--Nikodym; coarse-graining reading of reward}
+\blocktime{6}{Goal measure; Radon--Nikodym; quadratic reward as Gaussian measure}
 
 \newslide{The Measure of Success}
 
@@ -174,7 +180,7 @@ The second term is the goal: writing $r=-\log(\mathrm{d}\nu/\mathrm{d}\lambda)$ 
 
 \subsection{Define This Week}
 
-\blocktime{5}{Define-this-week; W4 reminder; Week 8 preview}
+\blocktime{2}{Close: Worksheet 4 and Quiz 4 next week}
 
 \slidesincremental{
 * Name $D$, $S$, $A$, $Z$ --- and what $\min H(Z)$ means

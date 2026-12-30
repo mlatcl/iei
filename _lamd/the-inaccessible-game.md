@@ -74,22 +74,16 @@ reading:
 \sessionlength{110}
 
 \notes{
-**Time plan.** The slot is 10:05--11:55 (110 minutes, not 120). Post-quiz material is not examined.
+**Time plan (for 2027).**
 
-| Clock | Block |
-|------:|-------|
-| 10:05--10:15 | Quiz 4 (paper); collect Worksheet 4 |
-| 10:15--10:50 | No-barber, Lawvere, Baez axioms, information isolation ($I+H=C$) |
-| 10:50--11:00 | Break |
-| 11:00--11:45 | Constrained ascent, GENERIC-like split, origin obstruction, von Neumann / matrix exp family |
-| 11:45--11:55 | Course close; Week 1 answer |
+\timeplan
 }
 
-\classtimertitled{10:05}{Quiz 4}
+\blocktime{3}{Settle; quiz briefing; collect Worksheet 4}
 
 \subsection{Quiz 4}
 
-\blocktime{10}{Quiz 4 (paper); collect Worksheet 4}
+\blocktime{10}{Quiz 4}{timer}
 
 \notes{Ten questions on Weeks 6--7: Fisher $I(\theta)$ versus Shannon $H$ (Week 6); GRT overview ($D,S,A,Z$; $\min H(Z)$; $H(A\mid S)=0$ with both caveats); goal measure / $r=-\ln(\mathrm{d}\nu/\mathrm{d}\lambda)$; Shannon $R\le C$ and DPI statement/moral; plus Landauer / bandwidth tools for LO13. Single-answer multiple choice. Post-quiz material today is not examined.}
 
@@ -103,7 +97,7 @@ reading:
 
 \subsection{From the Course to Active Research}
 
-\blocktime{35}{No-barber principle, Lawvere diagonalisation, Baez axioms, and information isolation ($I + H = C$)}
+\blocktime{8}{Course to active research; Munchkin; the tautology}
 
 \notes{With Quiz 4 done, there is no further assessed material in the module. That frees us to ask where the tools you have built this term actually lead when pushed to their foundations. Over the last seven weeks we have assembled:
 
@@ -127,11 +121,21 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 
 \speakernotes{A rule of physics cannot pause and check VAR — an external decision made outside the game. A self-sustaining dynamical system has to be self-adjudicating. Let's see what mathematical teeth this tautology has.}
 
+\blocktime{11}{Russell's paradox and the barber; what the game must do without; selection principles}
+
 \include{_information-game/includes/no-barber-principle.md}
+
+\blocktime{18}{Lawvere: shared structure; Five-Move Recipe; block copying / linear logic / no-cloning}
 
 \include{_maths/includes/lawvere-diagonalisation.md}
 
+\blocktime{6}{Break}
+
+\blocktime{5}{Baez--Fritz--Leinster axioms}
+
 \include{_information-game/includes/baez-information-loss-axioms.md}
+
+\blocktime{19}{Inaccessible game; isolation; $I+H=C$; entropy ladder}
 
 \include{_information-game/includes/inaccessible-game-set-up.md}
 
@@ -149,11 +153,9 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 
 \include{_information-game/includes/entropy-configuration-mapping.md}
 
-\blocktime{10}{Break}
-
 \subsection{Dynamics from Weeks 5--6: MaxEnt and Fisher Geometry}
 
-\blocktime{45}{Constrained entropy ascent, classical origin obstruction, quantum geometry, and emergence}
+\blocktime{18}{Axiomatically distinguished ascent; Fisher; constrained dynamics; GENERIC-like split}
 
 \notes{In Week 5 we maximised Shannon entropy $H(p)$ subject to moment constraints via Lagrange multipliers ($\boldsymbol{\theta} = -\boldsymbol{\lambda}$), deriving the exponential family. In Week 6 we developed its geometry: $\psi(\boldsymbol{\theta}) = \log Z(-\boldsymbol{\theta})$, moment parameters $\boldsymbol{\eta} = \nabla\psi$, Fisher information $G = \nabla^2\psi = \mathrm{Cov}[T]$, entropy $H(\boldsymbol{\theta}) = \psi(\boldsymbol{\theta}) - \boldsymbol{\theta}\cdot\boldsymbol{\eta}$, and the natural gradient of entropy $\nabla^{\mathrm{nat}} H = G^{-1}\nabla_{\boldsymbol{\theta}} H = -\boldsymbol{\theta}$. We now put both moves to work together: instead of static MaxEnt or unconstrained steepest ascent $\dot{\boldsymbol{\theta}} = -\boldsymbol{\theta}$, we enforce the information-isolation constraint $\sum_i h_i = C$ dynamically with a Lagrange multiplier $\nu(\tau)$.}
 
@@ -185,6 +187,8 @@ Today we apply that exact toolkit to a foundational question: *what mathematical
 \include{_information-game/includes/generic-like-structure.md}
 
 \include{_information-game/includes/information-relaxation-dynamics.md}
+
+\blocktime{10}{Origin obstruction; Bell; matrix exponential family}
 
 \notes{This brings us to a sharp no-go result — in the same spirit as the entropic no-go theorems we have traced since Week 1. Because conditional Shannon entropy is non-negative (as we used in Week 4's grouping identity), classical probability cannot realise the game's natural origin $I = C, H = 0$ with positive marginals.}
 
@@ -222,6 +226,8 @@ obeying the **Clausius relation** $\mathrm{d}S = \mathrm{d}Q / T$ exactly, with 
 
 Crucially, $M$ is a *Gibbs-state* Hamiltonian rather than a mechanical one: along an invariant ray $[M, \rho] = 0$, so the state evolves by changing spectral weights in a fixed eigenframe rather than by unitary rotation. Thermodynamic structure emerges *prior* to mechanical Hamiltonian evolution — leaving both the selection of the ray from the origin and the emergence of a mechanical role for $M$ as open questions.}
 
+\blocktime{2}{Entropy time / emergent Hamiltonian named; course close}
+
 \subsection{Conclusions}
 
 \notes{We began with a tautology — self-governing systems cannot refer to external arbitration — and asked what mathematical structure it forces. Applying the no-barber principle to the information-theoretic machinery of this course yields a surprisingly tight set of conclusions:
@@ -241,8 +247,6 @@ These preprints are active work in progress. The open question they leave us wit
 \speakernotes{Summarise framework/GENERIC and origin/quantum necessity as the live arc; Hamiltonian emergence as work in progress. Do not open Schottky / $K=\beta M$ live unless the origin + Bell + matrix-exp-family close still has clock — the continuous notes hold that reading. The point is that the tautology has mathematical teeth, and it uses the exact exponential-family and Fisher machinery from Weeks 5--6.}
 
 \subsection{After This Lecture}
-
-\blocktime{10}{Course close: Week 1 question; entropy forbids, probability prescribes}
 
 \notes{Quiz 4 opened the session; there is no further assessed work in the module. Feedback will be returned within the 21-day ACS window.
 

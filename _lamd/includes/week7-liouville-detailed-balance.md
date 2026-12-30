@@ -251,6 +251,8 @@ This is why Liouville sits so close to Landauer's principle. A finite memory fil
 
 Earman and Norton argue that this resolution assumes some of what it sets out to prove [@Earman-exorcist98; @Earman-exorcist99]. That debate is real, and I don't want to present the erasure story as settled. But the phase-space picture is not in dispute: the gate's rule, on its own, throws away volume, and the volume has to go somewhere.}
 
+\blocktime{8}{Reversible gates (Toffoli, XOR); the demon's record; Landauer; detailed balance versus stationarity}
+
 \newslide{Reversible Gates Keep the Bit}
 
 \slides{An AND gate loses a bit. A reversible gate keeps one more, and the demon's record is that bit.}
@@ -351,6 +353,8 @@ In lecture 4 we called the condition "as many molecules cross left to right as r
 \notes{Let me be careful about how this connects to lecture 4. There we treated each side as a Maxwellian at its own temperature and asked whether the flows across the gate could balance. They can't, for both number and energy at once: a fast molecule carries more energy than a slow one, so when equal numbers cross each way more energy goes right than comes back. That told us the steady state is not two clean Maxwellians. The tails near the gate are continually being eaten away and refilled by collisions.
 
 That is a statement about which description of the gas is right. It is not, by itself, a proof that the demon fails. The gas really does sort under the gate's rule: the simulation shows it, and the entropy of the gas really does fall. What Liouville and detailed balance add is the reason the sorting can't be free. The gate's rule merges states, so the merge has to be paid for somewhere. And at a single temperature the reverse transitions it forbids have to reappear once the gate is made of real physics. Which brings us to the trapdoor.}
+
+\blocktime{9}{Trapdoor; Ellis and circular arguments; coarse-graining questions}
 
 \newslide{Smoluchowski's Trapdoor}
 

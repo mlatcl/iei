@@ -40,6 +40,8 @@
 
 \speakernotes{Name the four once. They have just seen the trapdoor and the memory pulled apart.}
 
+\blocktime{8}{How the submissions were prompted}
+
 \newslide{Grasshopper Default (Short)}
 
 \slides{What the twelve scripts over-pulled toward.}
