@@ -61,6 +61,15 @@ reading:
 * Next week: Black → Helmholtz, then MacKay / grouping
 }
 
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{
+**Time plan (for 2027).**
+
+\timeplan
+}
+
 \notes{
 **Time plan (as delivered 20 October 2026).** Clocks from the Panopto recording (00:00 ≈ 10:00) plus the transcript. The slot is 10:05--11:55 (110 minutes, not 120). Quiz silence is 10:08--10:18; the break ran 11:09--11:17 (spoken as five minutes, started late). Entropy review sat *after* the break; embodiment was the last ten minutes, not the whole second hour. Close overran five-to.
 
@@ -73,6 +82,8 @@ reading:
 | 11:50–12:00 | Embodiment / bits as bandwidth (*Atomic Human*); flag Week 3 carry-over |
 }
 
+\blocktime{3}{Settle; quiz briefing; collect Worksheet 1}
+
 \subsection{Quiz 1}
 
 \notes{Invigilated paper test, no notes, no network, no LLMs. Ten questions on last week's probability review and the energy / Boltzmann seeds pressed in Worksheet 1. Hydrodynamica and the entropy bridge follow the quiz.}
@@ -82,13 +93,19 @@ reading:
 * Ten minutes
 }
 
-\classtimertitled{10:05}{Quiz 1}
+\blocktime{10}{Quiz 1}{timer}
+
+\blocktime{46}{Laplace molecule; Bernoulli / Hydrodynamica; ensemble / coarse-graining}
 
 \subsection{From Daniel Bernoulli: Week 1 Carry-Over}
 
 \notes{Week 1 stopped at Daniel Bernoulli's book, having already quoted Laplace on the curve of a molecule of air. We open by pressing how anachronistic that sounds once atoms are in dispute in Boltzmann's century, then Bernoulli's assumptions, then the ensemble as the coarse-grained answer to Laplace's gremlin. *Hydrodynamica*, billiards, and the entropy bridge follow inside the same include; Gibbs--Boltzmann accounting waits for Week 3.}
 
 \include{_physics/includes/entropy-intro.md}
+
+\blocktime{8}{Break}
+
+\blocktime{33}{Entropy bridge; common distributions; continuous / KL introduced}
 
 \include{_information/includes/entropy-review.md}
 
@@ -97,6 +114,8 @@ reading:
 \include{_information/includes/entropy-nogo-probability-prescription.md}
 
 \speakernotes{Lace Atomic Human / embodiment with the pedagogy: we are trying to get information into students through a narrow channel. Free energy and HMC wait for week 3.}
+
+\blocktime{10}{Embodiment / bits as bandwidth (*Atomic Human*)}
 
 \include{_books/includes/the-atomic-human.md}
 

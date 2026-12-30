@@ -43,6 +43,63 @@ categories:
 -->
 <p>Quiz 3 opens the session — Weeks 4–5 as delivered (grouping, demon compartments and two ledgers, soft partitions / MI / KL, MaxEnt and the exponential family introduced). Collect Worksheet 3 as they sit (due 10:00). Release Worksheet 4 early: it is another Skepticus dialogue; Exchange 1 asks what the Good Regulator Theorem is and how it relates to modern notions of general intelligence, begun before that theorem is taught. After the quiz, develop the exponential family: <span class="math inline">\(\theta=-\lambda\)</span>, canonical / Gaussian / Bernoulli, <span class="math inline">\(\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})\)</span> as a cumulant generating function, and the Hessian of <span class="math inline">\(\psi\)</span> as Fisher. Shannon capacity, DPI, and a full Good Regulator overview stay in the file; as taught on 17 November they were not reached (GRT was a two-minute W4 pointer only). W4 due 1 December (start of lecture 8).</p>
 <h2 id="this-session">This Session</h2>
+<p><strong>Time plan (for 2027).</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 30%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Clock</th>
+<th style="text-align: right;">Mins</th>
+<th>Block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10:05–10:15</td>
+<td style="text-align: right;">10</td>
+<td>Quiz 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">10:15–10:22</td>
+<td style="text-align: right;">7</td>
+<td>Collect Worksheet 3; Worksheet 4: general intelligence; Good Regulator versus reinforcement learning</td>
+</tr>
+<tr>
+<td style="text-align: right;">10:22–10:30</td>
+<td style="text-align: right;">8</td>
+<td>Maxwell speed: rings, shells and high dimensions</td>
+</tr>
+<tr>
+<td style="text-align: right;">10:30–10:56</td>
+<td style="text-align: right;">26</td>
+<td>Exp family: <span class="math inline">\(\theta=-\lambda\)</span>; <span class="math inline">\(\psi=\log Z\)</span> as CGF; cumulants</td>
+</tr>
+<tr>
+<td style="text-align: right;">10:56–11:06</td>
+<td style="text-align: right;">10</td>
+<td>Break</td>
+</tr>
+<tr>
+<td style="text-align: right;">11:06–11:33</td>
+<td style="text-align: right;">27</td>
+<td>Base measure (Poisson / binomial); Bernoulli; Gaussian natural params</td>
+</tr>
+<tr>
+<td style="text-align: right;">11:33–11:47</td>
+<td style="text-align: right;">14</td>
+<td><span class="math inline">\(H=\psi-\theta\cdot\eta\)</span>; Fisher / natural gradient; NN deltas</td>
+</tr>
+<tr>
+<td style="text-align: right;">11:47–11:49</td>
+<td style="text-align: right;">2</td>
+<td>GRT pointer for Worksheet 4</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Time plan (as delivered 17 November 2026).</strong> Clocks from the Whisper SRT on the Panopto capture (00:00 ≈ 10:00). The slot is 10:05–11:55 (110 minutes, not 120). Quiz 3 ran to ~10:16. Shannon capacity and DPI were not walked. Path length of <span class="math inline">\(G\)</span> is not today’s object. Full GRT diagrams wait for Week 7.</p>
 <table>
 <colgroup>
@@ -102,7 +159,7 @@ categories:
 <p>As taught on 17 November Quiz 3 ran until ~10:16 on the Panopto clock. Worksheet 4 was then introduced: general intelligence as a problematic term, how the Good Regulator differs from reinforcement learning (entropy minimisation, with no reward), and the dark room problem. Questions on last week followed: why the MaxEnt derivation needs no explicit constraint <span class="math inline">\(p_i \geq 0\)</span>, and how the measure changes from velocity to speed (rings, shells and high dimensions). The rest of the first half was a live MaxEnt re-derivation into exponential-family form (<span class="math inline">\(\psi\)</span>, <span class="math inline">\(\theta=-\lambda\)</span>, <span class="math inline">\(T\)</span>), then <span class="math inline">\(\psi=\log Z\)</span> as a cumulant generating function: first derivative <span class="math inline">\(\langle T\rangle\)</span>, second <span class="math inline">\(\mathrm{Var}[T]\)</span>, with skew / kurtosis / Cauchy (MacKay lighthouse) as colour. The break was called after the CGF overview and a MaxEnt-property Q&amp;A. After the break: counting versus non-counting base measures (Poisson <span class="math inline">\(1/k!\)</span>, binomial <span class="math inline">\(\binom{n}{k}\)</span>, coin-toss limit), Bernoulli logit / sigmoid / softplus CGF and the ML ``deltas’’ moral, Gaussian natural parameters <span class="math inline">\(\mu/\sigma^2\)</span> and <span class="math inline">\(-1/(2\sigma^2)\)</span> with a live completion of the square, then entropy <span class="math inline">\(H=\psi-\theta\cdot\eta\)</span> and <span class="math inline">\(\nabla_\theta H=-G\theta\)</span> (natural gradient). Shannon capacity and DPI were not walked. The Good Regulator returned as a two-minute close for Worksheet 4 (minimise entropy of <span class="math inline">\(Z\)</span>; Ashby; body temperature) — no <span class="math inline">\(D,S,A,Z\)</span> diagrams. Continuous MaxEnt remains unread overflow from Week 5.</p>
 <h2 id="quiz-3">Quiz 3</h2>
 <p>Invigilated paper test, no notes, no network, no LLMs. Ten questions on Weeks 4–5 as delivered: exclusive grouping <span class="math inline">\(H=H(w)+\sum_i w_i H(p_i)\)</span>, soft partitions <span class="math inline">\(H(G\mid X)\)</span> / <span class="math inline">\(I(X;G)\)</span> / KL, the missing measure, Maxwell’s demon as compartments and two ledgers, MaxEnt (die / discrete proof), and the exponential family introduced (<span class="math inline">\(\theta=-\lambda\)</span>). Not CGF, not continuous MaxEnt, not Fisher, not Legendre, not Crooks, not GRT.</p>
-<p><em>Class test timer (Quiz 3): 10:05</em></p>
+<p><em>Class test timer (Quiz 3): 10:00</em></p>
 <h2 id="information-energy-and-intelligence-course-notebook-setup">Information, energy and intelligence course notebook setup</h2>
 <div style="text-align:right">
 <span class="editsection-bracket" style="">[</span><span class="editsection" style=""><a href="https://github.com/lawrennd/snippets/edit/main/_iei/includes/iei-notebook-setup.md" target="_blank" onclick="ga('send', 'event', 'Edit Page', 'Edit', 'https://github.com/lawrennd/snippets/edit/main/_iei/includes/iei-notebook-setup.md', 13);">edit</a></span><span class="editsection-bracket" style="">]</span>
@@ -128,6 +185,9 @@ sns.set_palette('colorblind')}-->
 p(x\mid\boldsymbol{\theta}) &amp;= \exp\bigl(\boldsymbol{\theta}\cdot T(x) - \psi(\boldsymbol{\theta})\bigr)\, h_0(x),\\
 \psi(\boldsymbol{\theta}) &amp;= \log \sum_x \exp\bigl(\boldsymbol{\theta}\cdot T(x)\bigr),
 \end{align}\]</span> where <span class="math inline">\(h_0(x)=\mathbf{1}[x\in\mathcal{X}]\)</span> (one on allowed labels, zero elsewhere). The Lagrange multipliers from the Week 5 proof are the negative natural parameters, <span class="math inline">\(\theta_k=-\lambda_k\)</span>. The minus sign keeps high-energy states down-weighted when <span class="math inline">\(\theta_1=-\beta&lt;0\)</span>.</p>
+<h2 id="psitheta-as-cumulant-generating-function"><span class="math inline">\(\psi(\theta)\)</span> as Cumulant Generating Function</h2>
+<p>The Quiz 2 debrief already read <span class="math inline">\(\log Z\)</span> as available energy, <span class="math inline">\(F=-k_BT\log Z\)</span>. In exponential-family coordinates the same function is <span class="math inline">\(\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})\)</span>. Its first derivative is the mean of <span class="math inline">\(T\)</span>. Differentiating again will give <span class="math inline">\(\mathrm{Cov}[T]\)</span>, but we derive it after the entropy form.</p>
+<h2 id="counting-measure-is-a-prior">Counting Measure Is a Prior</h2>
 <p>A probability is always a density with respect to some reference measure <span class="math inline">\(\mu\)</span>: the Radon–Nikodym derivative <span class="math inline">\({\mathrm{d}}P/{\mathrm{d}}\mu\)</span>. Every entropy-like quantity in the course is the same expression, <span class="math display">\[\begin{align}
 H_\mu(P)=-\int\log\frac{{\mathrm{d}}P}{{\mathrm{d}}\mu}\,{\mathrm{d}}P,
 \end{align}\]</span> with a different <span class="math inline">\(\mu\)</span> each time. Lecture 4 already said that choosing a discretisation is choosing a measure; the counting measure <span class="math inline">\(\#\)</span> is the case so natural that nobody notices the choice has been made.</p>
@@ -194,8 +254,6 @@ P(k)=\frac{\lambda^k e^{-\lambda}}{k!}.
 \]</span> sufficient statistics <span class="math inline">\(T(y)=(y,y^2)\)</span>, and cumulant generating function <span class="math display">\[
 \psi(\theta_1,\theta_2)=-\frac{\theta_1^2}{4\theta_2}-\frac12\log(-2\theta_2)-\frac12\log(2\pi).
 \]</span> The base measure is Lebesgue — the continuous counterpart of counting measure <span class="math inline">\(\#\)</span> — and the <span class="math inline">\((2\pi)\)</span> factor sits in <span class="math inline">\(\psi\)</span> (equivalently in a constant piece of <span class="math inline">\(h_0\)</span>). Differentiating recovers the moments: <span class="math inline">\(\nabla\psi=(\mu,\mu^2+\sigma^2)\)</span>. With <em>known</em> variance the family collapses to one parameter, <span class="math inline">\(\theta=\mu/\sigma^2\)</span>, <span class="math inline">\(T(y)=y\)</span>, and <span class="math inline">\(\psi(\theta)=\tfrac12\sigma^2\theta^2\)</span> (up to an additive constant independent of <span class="math inline">\(\theta\)</span>). The multivariate case replaces <span class="math inline">\(\theta_1\)</span> by <span class="math inline">\(\Sigma^{-1}\boldsymbol{\mu}\)</span> and <span class="math inline">\(\theta_2\)</span> by <span class="math inline">\(-\tfrac12\Sigma^{-1}\)</span> acting on <span class="math inline">\(yy^\top\)</span>.</p>
-<h2 id="psitheta-as-cumulant-generating-function"><span class="math inline">\(\psi(\theta)\)</span> as Cumulant Generating Function</h2>
-<p>The Quiz 2 debrief already read <span class="math inline">\(\log Z\)</span> as available energy, <span class="math inline">\(F=-k_BT\log Z\)</span>. In exponential-family coordinates the same function is <span class="math inline">\(\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})\)</span>. Its first derivative is the mean of <span class="math inline">\(T\)</span>. Differentiating again will give <span class="math inline">\(\mathrm{Cov}[T]\)</span>, but we derive it after the entropy form.</p>
 <h2 id="entropy-of-an-exponential-family">Entropy of an Exponential Family</h2>
 <div style="text-align:right">
 <span class="editsection-bracket" style="">[</span><span class="editsection" style=""><a href="https://github.com/lawrennd/snippets/edit/main/_information/includes/exponential-family-entropy-fisher.md" target="_blank" onclick="ga('send', 'event', 'Edit Page', 'Edit', 'https://github.com/lawrennd/snippets/edit/main/_information/includes/exponential-family-entropy-fisher.md', 13);">edit</a></span><span class="editsection-bracket" style="">]</span>

@@ -62,10 +62,19 @@ reading:
 
 \slidesincremental{
 * Quiz 3 (ten minutes); collect Worksheet 3; release Worksheet 4
-* Exponential family: $\theta=-\lambda$; Week 1 families in $(\theta,\psi)$ form
-* $\psi(\boldsymbol{\theta})=\log Z$; entropy $H=\psi-\theta\cdot\eta$ (when $h_0=1$)
+* Exponential family: $\theta=-\lambda$; $\psi(\boldsymbol{\theta})=\log Z$
+* Week 1 families in $(\theta,\psi)$ form; entropy $H=\psi-\theta\cdot\eta$ (when $h_0=1$)
 * Fisher from the score: $G=\mathrm{Cov}[T]=\nabla^2\psi$; $I\neq H$
 * Shannon: $R\le C$; DPI; Good Regulator overview ($D,S,A,Z$)
+}
+
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{
+**Time plan (for 2027).**
+
+\timeplan
 }
 
 \notes{
@@ -97,9 +106,15 @@ reading:
 * Worksheet 3 in as you sit
 }
 
-\classtimertitled{10:05}{Quiz 3}
+\blocktime{10}{Quiz 3}{timer}
+
+\blocktime{7}{Collect Worksheet 3; Worksheet 4: general intelligence; Good Regulator versus reinforcement learning}
+
+\blocktime{8}{Maxwell speed: rings, shells and high dimensions}
 
 \include{_iei/includes/iei-notebook-setup.md}
+
+\blocktime{26}{Exp family: $\theta=-\lambda$; $\psi=\log Z$ as CGF; cumulants}
 
 \subsection{Exponential Family}
 
@@ -114,7 +129,7 @@ reading:
 * Identification: $\boldsymbol{\theta}=-\boldsymbol{\lambda}$
 }
 
-\speakernotes{LO6. This is the block Week 5 only named. Physics sign: Boltzmann writes $p_i\propto e^{-\beta E_i}$, so $\theta_1=-\beta$ when $T=E$. Fitting the $\lambda$s is maximum likelihood. Next slide: the base measure $h_0$ is counting measure as a prior --- then three members. Geometry comes after the CGF slide, not here.}
+\speakernotes{LO6. This is the block Week 5 only named. Physics sign: Boltzmann writes $p_i\propto e^{-\beta E_i}$, so $\theta_1=-\beta$ when $T=E$. Fitting the $\lambda$s is maximum likelihood. Next slide: $\psi$ as a cumulant generating function. After the break: the base measure $h_0$ is counting measure as a prior --- then three members. Geometry comes after those, not here.}
 
 \notes{Positivity of $p_i$ is not an extra Lagrange multiplier. Work in the interior of the simplex ($p_i>0$ on the declared support); the MaxEnt / exponential-family form $p_i\propto\exp(\theta\cdot T_i-\psi)$ is automatically positive. Impossible outcomes are dropped from the support ($h_0=0$), not forced to zero by a constraint. See the Week 5 MaxEnt proof note for the short argument (KKT only if you want the inequality story).}
 
@@ -124,6 +139,27 @@ p(x\mid\boldsymbol{\theta}) &= \exp\bigl(\boldsymbol{\theta}\cdot T(x) - \psi(\b
 \psi(\boldsymbol{\theta}) &= \log \sum_x \exp\bigl(\boldsymbol{\theta}\cdot T(x)\bigr),
 \end{align}
 where $h_0(x)=\mathbf{1}[x\in\mathcal{X}]$ (one on allowed labels, zero elsewhere). The Lagrange multipliers from the Week 5 proof are the negative natural parameters, $\theta_k=-\lambda_k$. The minus sign keeps high-energy states down-weighted when $\theta_1=-\beta<0$.}
+
+\subsection{$\psi(\theta)$ as Cumulant Generating Function}
+
+\newslide{$\psi(\theta)=\log Z$ Generates Cumulants}
+
+\slidesincremental{
+* Week 3: $F=-k_BT\log Z$ (available energy)
+* Same object: $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$
+* Mean parameters: $\boldsymbol{\eta}=\nabla\psi=\langle T\rangle$
+* After the break: base measure, then entropy from $\log p$ and Fisher from the score
+}
+
+\speakernotes{Board $\eta=\nabla\psi$ first. Do not yet claim the Hessian is Fisher --- that calculation comes after the break, with the entropy form. Do not write $\mathcal{L}$ or $\langle W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau$.}
+
+\notes{The Quiz 2 debrief already read $\log Z$ as available energy, $F=-k_BT\log Z$. In exponential-family coordinates the same function is $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$. Its first derivative is the mean of $T$. Differentiating again will give $\mathrm{Cov}[T]$, but we derive it after the entropy form.}
+
+\blocktime{10}{Break}
+
+\blocktime{27}{Base measure (Poisson / binomial); Bernoulli; Gaussian natural params}
+
+\subsection{Counting Measure Is a Prior}
 
 \newslide{Counting Measure Is a Prior}
 
@@ -190,20 +226,7 @@ Maximum entropy relative to $\mu$ gives ${\mathrm{d}}P/{\mathrm{d}}\mu=\exp(\the
 
 \include{_statistics/includes/common-distributions-exponential-family.md}
 
-\subsection{$\psi(\theta)$ as Cumulant Generating Function}
-
-\newslide{$\psi(\theta)=\log Z$ Generates Cumulants}
-
-\slidesincremental{
-* Week 3: $F=-k_BT\log Z$ (available energy)
-* Same object: $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$
-* Mean parameters: $\boldsymbol{\eta}=\nabla\psi=\langle T\rangle$
-* Next: entropy from $\log p$, then Fisher from the score
-}
-
-\speakernotes{Board $\eta=\nabla\psi$ first. Do not yet claim the Hessian is Fisher --- that calculation is the next two slides. Do not write $\mathcal{L}$ or $\langle W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau$.}
-
-\notes{The Quiz 2 debrief already read $\log Z$ as available energy, $F=-k_BT\log Z$. In exponential-family coordinates the same function is $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$. Its first derivative is the mean of $T$. Differentiating again will give $\mathrm{Cov}[T]$, but we derive it after the entropy form.}
+\blocktime{14}{$H=\psi-\theta\cdot\eta$; Fisher / natural gradient; NN deltas}
 
 \include{_information/includes/exponential-family-entropy-fisher.md}
 
@@ -321,6 +344,8 @@ $$
 * No-go: processing cannot create $I$
 * Week 7: state Shannon $R\le C$ and DPI if unread; GRT overview; goal measure
 }
+
+\blocktime{2}{GRT pointer for Worksheet 4}
 
 \subsection{Good Regulator}
 

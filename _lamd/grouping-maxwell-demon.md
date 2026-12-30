@@ -60,6 +60,15 @@ reading:
 
 \subsection{This Session}
 
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{
+**Time plan (for 2027).**
+
+\timeplan
+}
+
 \notes{
 **Time plan (as delivered 3 November 2026).** Clocks from the Panopto SRT (recording 00:00 $\approx$ 10:00). The published slot is 10:05--11:55 (110 minutes). Quiz 2 is paper, as Quiz 1 was. As taught: MacKay and the die filled the first half (board-first); the missing measure --- including the velocity-space shell answer to Harry's question --- took most of the second half; the demon compartments and two ledgers were a short close for Worksheet 3.
 
@@ -83,6 +92,8 @@ reading:
 * Worksheet 3 released (due 17 November, with Quiz 3)
 }
 
+\blocktime{3}{Settle; quiz briefing; collect Worksheet 2}
+
 \subsection{Quiz 2}
 
 \notes{Invigilated paper test, no notes, no network, no LLMs. Ten questions on Weeks 2--3 as delivered: Bernoulli / ensemble, the heat thread (Black through Joule and Clausius), Helmholtz $F=U-TS$ and $\log Z$, Shannon $H$ versus Boltzmann $S$. Not the information game, not MacKay's balance, not Maxwell's demon --- those start after the quiz.}
@@ -93,15 +104,23 @@ reading:
 * Worksheet 2 in as you sit
 }
 
-\classtimertitled{10:05}{Quiz 2}
+\blocktime{10}{Quiz 2}{timer}
 
 \include{_iei/includes/iei-notebook-setup.md}
 
 \include{includes/week4-as-taught.md}
 
+\blocktime{31}{Questions, MacKay (board), die grouping on the board}
+
 \include{_information/includes/questions-mackay-die-abstraction.md}
 
+\blocktime{10}{Break}
+
+\blocktime{44}{Anthropomorphic bridge; histogram; shell geometry; Radon--Nikodym / Jaynes $m$}
+
 \include{_physics/includes/gaussian-maxwell-missing-measure.md}
+
+\blocktime{8}{Compartment model; two ledgers; release Worksheet 3}
 
 \include{_physics/includes/maxwell-demon-compartments.md}
 

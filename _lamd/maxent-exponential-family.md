@@ -60,6 +60,15 @@ reading:
 * Exponential family introduced at the end ($\theta=-\lambda$); developed in Week 6
 }
 
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{
+**Time plan (for 2027).**
+
+\timeplan
+}
+
 \notes{
 **Time plan (as delivered 10 November 2026).** Clocks from the Whisper SRT on the Panopto capture (00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Break was called *before* MaxEnt, not mid-MaxEnt. $\log Z$ as CGF / full exponential-family tour were named at the end and developed in Week 6. Continuous MaxEnt stayed unread through Week 6. Thermodynamic length is dropped.
 
@@ -75,13 +84,19 @@ reading:
 | 11:58--12:00 | Close: quiz and worksheet next week |
 }
 
+\blocktime{3}{This session / plan}
+
 \include{includes/week5-mit-ai-policy-aside.md}
+
+\blocktime{10}{Quiz 2 debrief ($\log Z$; Clausius; pressure; Carnot mill)}
 
 \include{includes/week5-homework-debrief.md}
 
 \include{includes/week5-as-taught.md}
 
 \include{_iei/includes/iei-notebook-setup.md}
+
+\blocktime{32}{KL arc: overlap $\to$ MI; RN / relative entropy; KL properties}
 
 \subsection{KL: Overlap, Measure, Mutual Information}
 
@@ -108,6 +123,10 @@ reading:
 \include{_information/includes/kl-divergence-discrete-continuous.md}
 
 \addreading{@Cover:elements91}{Chapter 12}
+
+\blocktime{10}{Break}
+
+\blocktime{35}{MaxEnt: problem; Lagrange board; Laplace sunrise; Jaynes die}
 
 \subsection{Maximum Entropy}
 
@@ -188,6 +207,8 @@ mlai.write_figure('jaynes-die-maxent.svg', directory='\writeDiagramsDir/ml')}
 
 \include{_physics/includes/boltzmann-derivation.md}
 
+\blocktime{18}{Discrete MaxEnt proof $\to$ Boltzmann / $Z$; exponential family introduced}
+
 \subsection{MaxEnt Under Constraints: the Proof}
 
 \slides{Constrained MaxEnt on a discrete support gives an exponential family.}
@@ -239,8 +260,8 @@ H_{\max} = \log Z + \sum_{k=1}^m \lambda_k \langle f_k\rangle.
 \end{align}
 This is the same calculation as Jaynes' die (one linear constraint on the face value) and, with $f_1(x_i)=E_i$, the canonical ensemble.}
 
-\notes{\paragraph{Positivity of $p_i$.}
-Do \emph{not} add $p_i>0$ as a Lagrange equality. Positivity is an inequality ($p_i\ge 0$); ordinary multipliers handle equalities only (normalisation and the moment constraints). The normal route is to work in the \emph{interior} of the simplex --- $p_i>0$ for every outcome in the declared support, where $\log p_i$ is differentiable --- and then check that the stationary point stays there. The exponential form does that automatically: $p_i\propto\exp(-\sum_k\lambda_k f_k(x_i))>0$. If an outcome is meant to be impossible, remove it from the support (set the base measure $h_0=0$ there) rather than forcing $p_i=0$ with a multiplier. A fuller inequality treatment uses KKT multipliers with complementary slackness; for this course the interior-plus-check is enough. Informally, Shannon entropy itself behaves like a logarithmic barrier: $\partial H/\partial p_i=-\log p_i-1\to+\infty$ as $p_i\to 0^+$, so the objective pushes mass off the faces of the simplex unless the support has already been cut.}
+\notes{**Positivity of $p_i$.**
+Do *not* add $p_i>0$ as a Lagrange equality. Positivity is an inequality ($p_i\ge 0$); ordinary multipliers handle equalities only (normalisation and the moment constraints). The normal route is to work in the *interior* of the simplex --- $p_i>0$ for every outcome in the declared support, where $\log p_i$ is differentiable --- and then check that the stationary point stays there. The exponential form does that automatically: $p_i\propto\exp(-\sum_k\lambda_k f_k(x_i))>0$. If an outcome is meant to be impossible, remove it from the support (set the base measure $h_0=0$ there) rather than forcing $p_i=0$ with a multiplier. A fuller inequality treatment uses KKT multipliers with complementary slackness; for this course the interior-plus-check is enough. Informally, Shannon entropy itself behaves like a logarithmic barrier: $\partial H/\partial p_i=-\log p_i-1\to+\infty$ as $p_i\to 0^+$, so the objective pushes mass off the faces of the simplex unless the support has already been cut.}
 
 \speakernotes{Q\&A from Week 6: positivity is not an extra Lagrange constraint. Interior of the simplex; exponential solution is automatically positive; shrink support instead of forcing zeros.}
 \include{_physics/includes/maxent-reference-measure-density-of-states.md}
@@ -321,6 +342,8 @@ We use the minus sign so that high-energy states are down-weighted when $\theta_
 \speakernotes{LO7 in brief. As taught 10 November: not reached. Full colour waits for Worksheet 4 / week 8. Intended answer to ``how is entropy understood today?'' until week 8.}
 
 \notes{Clausius gives the macroscopic second law and names entropy. Shannon treats $H$ as a code bound; Szilard and Landauer tie one bit to $k_BT\ln 2$ of work and erasure; Boltzmann counts macrostates at equilibrium; Jaynes treats $p$ as least-committal inference under constraint. All agree: $H$ forbids, $p$ prescribes. Continuous MaxEnt remains unread overflow.}
+
+\blocktime{2}{Close: quiz and worksheet next week}
 
 \subsection{Define This Week}
 

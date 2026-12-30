@@ -138,11 +138,11 @@ Building</p>
 <li class="fragment">Quiz 3 (ten minutes); collect Worksheet 3; release
 Worksheet 4</li>
 <li class="fragment">Exponential family: <span
-class="math inline">\(\theta=-\lambda\)</span>; Week 1 families in <span
-class="math inline">\((\theta,\psi)\)</span> form</li>
-<li class="fragment"><span
-class="math inline">\(\psi(\boldsymbol{\theta})=\log Z\)</span>; entropy
-<span class="math inline">\(H=\psi-\theta\cdot\eta\)</span> (when <span
+class="math inline">\(\theta=-\lambda\)</span>; <span
+class="math inline">\(\psi(\boldsymbol{\theta})=\log Z\)</span></li>
+<li class="fragment">Week 1 families in <span
+class="math inline">\((\theta,\psi)\)</span> form; entropy <span
+class="math inline">\(H=\psi-\theta\cdot\eta\)</span> (when <span
 class="math inline">\(h_0=1\)</span>)</li>
 <li class="fragment">Fisher from the score: <span
 class="math inline">\(G=\mathrm{Cov}[T]=\nabla^2\psi\)</span>; <span
@@ -187,7 +187,7 @@ MaxEnt stays parked.
 <li class="fragment">Ten minutes</li>
 <li class="fragment">Worksheet 3 in as you sit</li>
 </ul>
-<section data-background-iframe="../scripts//timer/index.html?duration=10:05&amp;title=Quiz 3" data-background-interactive>
+<section data-background-iframe="../scripts//timer/index.html?duration=10:00&amp;title=Quiz 3" data-background-interactive>
 </section>
 <!--setupplotcode{import seaborn as sns
 sns.set_style('darkgrid')
@@ -222,12 +222,46 @@ LO6. This is the block Week 5 only named. Physics sign: Boltzmann writes
 class="math inline">\(\theta_1=-\beta\)</span> when <span
 class="math inline">\(T=E\)</span>. Fitting the <span
 class="math inline">\(\lambda\)</span>s is maximum likelihood. Next
-slide: the base measure <span class="math inline">\(h_0\)</span> is
-counting measure as a prior — then three members. Geometry comes after
-the CGF slide, not here.
+slide: <span class="math inline">\(\psi\)</span> as a cumulant
+generating function. After the break: the base measure <span
+class="math inline">\(h_0\)</span> is counting measure as a prior — then
+three members. Geometry comes after those, not here.
+</aside>
+</section>
+<section id="psitheta-as-cumulant-generating-function"
+class="slide level2">
+<h2><span class="math inline">\(\psi(\theta)\)</span> as Cumulant
+Generating Function</h2>
+</section>
+<section id="psithetalog-z-generates-cumulants" class="slide level2">
+<h2><span class="math inline">\(\psi(\theta)=\log Z\)</span> Generates
+Cumulants</h2>
+<ul>
+<li class="fragment">Week 3: <span class="math inline">\(F=-k_BT\log
+Z\)</span> (available energy)</li>
+<li class="fragment">Same object: <span
+class="math inline">\(\psi(\boldsymbol{\theta})=\log
+Z(-\boldsymbol{\theta})\)</span></li>
+<li class="fragment">Mean parameters: <span
+class="math inline">\(\boldsymbol{\eta}=\nabla\psi=\langle
+T\rangle\)</span></li>
+<li class="fragment">After the break: base measure, then entropy from
+<span class="math inline">\(\log p\)</span> and Fisher from the
+score</li>
+</ul>
+<aside class="notes">
+Board <span class="math inline">\(\eta=\nabla\psi\)</span> first. Do not
+yet claim the Hessian is Fisher — that calculation comes after the
+break, with the entropy form. Do not write <span
+class="math inline">\(\mathcal{L}\)</span> or <span
+class="math inline">\(\langle
+W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau\)</span>.
 </aside>
 </section>
 <section id="counting-measure-is-a-prior" class="slide level2">
+<h2>Counting Measure Is a Prior</h2>
+</section>
+<section id="counting-measure-is-a-prior-1" class="slide level2">
 <h2>Counting Measure Is a Prior</h2>
 <p>Weeks 4–5: every density is <span
 class="math inline">\({\mathrm{d}}P/{\mathrm{d}}\mu\)</span>. On a
@@ -506,34 +540,6 @@ class="math inline">\(\lambda\)</span>. Two numbers on the slide:
 precision-weighted mean and minus half precision. <span
 class="math inline">\(\psi\)</span> is the ugly formula; board only
 <span class="math inline">\(\eta=\nabla\psi\)</span> if asked.
-</aside>
-</section>
-<section id="psitheta-as-cumulant-generating-function"
-class="slide level2">
-<h2><span class="math inline">\(\psi(\theta)\)</span> as Cumulant
-Generating Function</h2>
-</section>
-<section id="psithetalog-z-generates-cumulants" class="slide level2">
-<h2><span class="math inline">\(\psi(\theta)=\log Z\)</span> Generates
-Cumulants</h2>
-<ul>
-<li class="fragment">Week 3: <span class="math inline">\(F=-k_BT\log
-Z\)</span> (available energy)</li>
-<li class="fragment">Same object: <span
-class="math inline">\(\psi(\boldsymbol{\theta})=\log
-Z(-\boldsymbol{\theta})\)</span></li>
-<li class="fragment">Mean parameters: <span
-class="math inline">\(\boldsymbol{\eta}=\nabla\psi=\langle
-T\rangle\)</span></li>
-<li class="fragment">Next: entropy from <span class="math inline">\(\log
-p\)</span>, then Fisher from the score</li>
-</ul>
-<aside class="notes">
-Board <span class="math inline">\(\eta=\nabla\psi\)</span> first. Do not
-yet claim the Hessian is Fisher — that calculation is the next two
-slides. Do not write <span class="math inline">\(\mathcal{L}\)</span> or
-<span class="math inline">\(\langle
-W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau\)</span>.
 </aside>
 </section>
 <section id="entropy-of-an-exponential-family" class="slide level2">
