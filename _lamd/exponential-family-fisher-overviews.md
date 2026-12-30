@@ -129,7 +129,7 @@ reading:
 * Identification: $\boldsymbol{\theta}=-\boldsymbol{\lambda}$
 }
 
-\speakernotes{LO6. This is the block Week 5 only named. Physics sign: Boltzmann writes $p_i\propto e^{-\beta E_i}$, so $\theta_1=-\beta$ when $T=E$. Fitting the $\lambda$s is maximum likelihood. Next slide: the base measure $h_0$ is counting measure as a prior --- then three members. Geometry comes after the CGF slide, not here.}
+\speakernotes{LO6. This is the block Week 5 only named. Physics sign: Boltzmann writes $p_i\propto e^{-\beta E_i}$, so $\theta_1=-\beta$ when $T=E$. Fitting the $\lambda$s is maximum likelihood. Next slide: $\psi$ as a cumulant generating function. After the break: the base measure $h_0$ is counting measure as a prior --- then three members. Geometry comes after those, not here.}
 
 \notes{Positivity of $p_i$ is not an extra Lagrange multiplier. Work in the interior of the simplex ($p_i>0$ on the declared support); the MaxEnt / exponential-family form $p_i\propto\exp(\theta\cdot T_i-\psi)$ is automatically positive. Impossible outcomes are dropped from the support ($h_0=0$), not forced to zero by a constraint. See the Week 5 MaxEnt proof note for the short argument (KKT only if you want the inequality story).}
 
@@ -140,9 +140,26 @@ p(x\mid\boldsymbol{\theta}) &= \exp\bigl(\boldsymbol{\theta}\cdot T(x) - \psi(\b
 \end{align}
 where $h_0(x)=\mathbf{1}[x\in\mathcal{X}]$ (one on allowed labels, zero elsewhere). The Lagrange multipliers from the Week 5 proof are the negative natural parameters, $\theta_k=-\lambda_k$. The minus sign keeps high-energy states down-weighted when $\theta_1=-\beta<0$.}
 
+\subsection{$\psi(\theta)$ as Cumulant Generating Function}
+
+\newslide{$\psi(\theta)=\log Z$ Generates Cumulants}
+
+\slidesincremental{
+* Week 3: $F=-k_BT\log Z$ (available energy)
+* Same object: $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$
+* Mean parameters: $\boldsymbol{\eta}=\nabla\psi=\langle T\rangle$
+* After the break: base measure, then entropy from $\log p$ and Fisher from the score
+}
+
+\speakernotes{Board $\eta=\nabla\psi$ first. Do not yet claim the Hessian is Fisher --- that calculation comes after the break, with the entropy form. Do not write $\mathcal{L}$ or $\langle W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau$.}
+
+\notes{The Quiz 2 debrief already read $\log Z$ as available energy, $F=-k_BT\log Z$. In exponential-family coordinates the same function is $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$. Its first derivative is the mean of $T$. Differentiating again will give $\mathrm{Cov}[T]$, but we derive it after the entropy form.}
+
 \blocktime{10}{Break}
 
 \blocktime{27}{Base measure (Poisson / binomial); Bernoulli; Gaussian natural params}
+
+\subsection{Counting Measure Is a Prior}
 
 \newslide{Counting Measure Is a Prior}
 
@@ -208,21 +225,6 @@ Maximum entropy relative to $\mu$ gives ${\mathrm{d}}P/{\mathrm{d}}\mu=\exp(\the
 \notes{Each of these is MaxEnt for its moment constraints, so each belongs to the exponential family. The canonical ensemble is the mean-energy case already recovered in Week 5. A Gaussian is MaxEnt for a fixed mean and variance. A two-level system with energies $0$ and $\varepsilon$ is a Bernoulli with natural parameter $\theta=-\beta\varepsilon$. The distribution bank that follows is where both measure morals land: Bernoulli / categorical use plain counting ($h_0=1$); binomial / Poisson / multinomial use combinatorial $h_0$ as discrete density of states.}
 
 \include{_statistics/includes/common-distributions-exponential-family.md}
-
-\subsection{$\psi(\theta)$ as Cumulant Generating Function}
-
-\newslide{$\psi(\theta)=\log Z$ Generates Cumulants}
-
-\slidesincremental{
-* Week 3: $F=-k_BT\log Z$ (available energy)
-* Same object: $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$
-* Mean parameters: $\boldsymbol{\eta}=\nabla\psi=\langle T\rangle$
-* Next: entropy from $\log p$, then Fisher from the score
-}
-
-\speakernotes{Board $\eta=\nabla\psi$ first. Do not yet claim the Hessian is Fisher --- that calculation is the next two slides. Do not write $\mathcal{L}$ or $\langle W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau$.}
-
-\notes{The Quiz 2 debrief already read $\log Z$ as available energy, $F=-k_BT\log Z$. In exponential-family coordinates the same function is $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$. Its first derivative is the mean of $T$. Differentiating again will give $\mathrm{Cov}[T]$, but we derive it after the entropy form.}
 
 \blocktime{14}{$H=\psi-\theta\cdot\eta$; Fisher / natural gradient; NN deltas}
 

@@ -90,7 +90,7 @@ reading:
 | 11:48–11:54 | Clausius; Maxwell--Boltzmann pointer |
 | 11:54–11:58 | Preview: Shannon / Jaynes / Wiener; class test next week |
 
-The include order below is still Black $\to$ \ldots $\to$ Helmholtz. The information game, MacKay and grouping now open Week 4 after Quiz 2.
+The information game, MacKay and grouping now open Week 4 after Quiz 2.
 
 }
 
@@ -142,19 +142,6 @@ where $U=\expSamp{E}$ is inner energy, $F$ is Helmholtz free energy, $T$ is temp
 \include{_physics/includes/joule-mechanical-equivalent.md}
 \blocktime{8}{Break}
 
-\include{_physics/includes/clausius-carnot-second-law.md}
-\include{_physics/includes/kelvin-dynamical-theory.md}
-
-\newslide{Molecules}
-
-\figure{\threeColumns{\includepng{\diagramsDir/physics/james-clerk-maxwell}{100%}{}{left}}{\includejpg{\diagramsDir/physics/boltzmann2}{100%}{}{center}}{\includejpg{\diagramsDir/physics/j-w-gibbs}{100%}{}{right}}{30%}{30%}{30%}}{James Clerk Maxwell (1831--1879), Ludwig Boltzmann (1844--1906), Josiah Willard Gibbs (1839--1903). After Clausius the account becomes statistical: components of velocity, then occupation of energy, then free energy.}{maxwell-boltzmann-gibbs-week3}
-
-\notes{Clausius gave a macroscopic balance. Maxwell, Boltzmann and Gibbs give a microscopic count of the same $S$. Maxwell's first move is the velocity distribution: each Cartesian component is Gaussian, because the kinetic energy is quadratic. That quadratic is the energy whose expectation we will split as $U=F+TS$.}
-
-\include{_physics/includes/maxwell-boltzmann-components-vs-speed.md}
-\include{_physics/includes/gibbs-distribution.md}
-\include{_physics/includes/coldness-and-temperature.md}
-
 \blocktime{31}{Helmholtz on the visualiser; questions ($T$--$S$ square; four-stroke)}
 
 \include{_physics/includes/free-energy-decomposition.md}
@@ -164,6 +151,19 @@ where $U=\expSamp{E}$ is inner energy, $F$ is Helmholtz free energy, $T$ is temp
 \include{_physics/includes/free-energy-entropy-two-sides.md}
 
 \blocktime{6}{Clausius; Maxwell--Boltzmann pointer}
+
+\include{_physics/includes/clausius-carnot-second-law.md}
+\include{_physics/includes/kelvin-dynamical-theory.md}
+
+\newslide{Molecules}
+
+\figure{\threeColumns{\includepng{\diagramsDir/physics/james-clerk-maxwell}{100%}{}{left}}{\includejpg{\diagramsDir/physics/boltzmann2}{100%}{}{center}}{\includejpg{\diagramsDir/physics/j-w-gibbs}{100%}{}{right}}{30%}{30%}{30%}}{James Clerk Maxwell (1831--1879), Ludwig Boltzmann (1844--1906), Josiah Willard Gibbs (1839--1903). After Clausius the account becomes statistical: components of velocity, then occupation of energy.}{maxwell-boltzmann-gibbs-week3}
+
+\notes{Clausius gave a macroscopic balance. Maxwell, Boltzmann and Gibbs give a microscopic count of the same $S$. Maxwell's first move is the velocity distribution: each Cartesian component is Gaussian, because the kinetic energy is quadratic. That quadratic is the energy whose expectation we split as $U=F+TS$.}
+
+\include{_physics/includes/maxwell-boltzmann-components-vs-speed.md}
+\include{_physics/includes/gibbs-distribution.md}
+\include{_physics/includes/coldness-and-temperature.md}
 
 \blocktime{4}{Preview: Shannon / Jaynes / Wiener; class test next week}
 
