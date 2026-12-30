@@ -68,6 +68,15 @@ reading:
 * Shannon: $R\le C$; DPI; Good Regulator overview ($D,S,A,Z$)
 }
 
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{
+**Time plan (for 2027).**
+
+\timeplan
+}
+
 \notes{
 **Time plan (as delivered 17 November 2026).** Clocks from the Whisper SRT on the Panopto capture (00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Quiz 3 ran to ~10:16. Shannon capacity and DPI were not walked. Path length of $G$ is not today's object. Full GRT diagrams wait for Week 7.
 
@@ -97,9 +106,15 @@ reading:
 * Worksheet 3 in as you sit
 }
 
-\classtimertitled{10:05}{Quiz 3}
+\blocktime{10}{Quiz 3}{timer}
+
+\blocktime{7}{Collect Worksheet 3; Worksheet 4: general intelligence; Good Regulator versus reinforcement learning}
+
+\blocktime{8}{Maxwell speed: rings, shells and high dimensions}
 
 \include{_iei/includes/iei-notebook-setup.md}
+
+\blocktime{26}{Exp family: $\theta=-\lambda$; $\psi=\log Z$ as CGF; cumulants}
 
 \subsection{Exponential Family}
 
@@ -124,6 +139,10 @@ p(x\mid\boldsymbol{\theta}) &= \exp\bigl(\boldsymbol{\theta}\cdot T(x) - \psi(\b
 \psi(\boldsymbol{\theta}) &= \log \sum_x \exp\bigl(\boldsymbol{\theta}\cdot T(x)\bigr),
 \end{align}
 where $h_0(x)=\mathbf{1}[x\in\mathcal{X}]$ (one on allowed labels, zero elsewhere). The Lagrange multipliers from the Week 5 proof are the negative natural parameters, $\theta_k=-\lambda_k$. The minus sign keeps high-energy states down-weighted when $\theta_1=-\beta<0$.}
+
+\blocktime{10}{Break}
+
+\blocktime{27}{Base measure (Poisson / binomial); Bernoulli; Gaussian natural params}
 
 \newslide{Counting Measure Is a Prior}
 
@@ -204,6 +223,8 @@ Maximum entropy relative to $\mu$ gives ${\mathrm{d}}P/{\mathrm{d}}\mu=\exp(\the
 \speakernotes{Board $\eta=\nabla\psi$ first. Do not yet claim the Hessian is Fisher --- that calculation is the next two slides. Do not write $\mathcal{L}$ or $\langle W_{\mathrm{ex}}\rangle\ge\mathcal{L}^2/\tau$.}
 
 \notes{The Quiz 2 debrief already read $\log Z$ as available energy, $F=-k_BT\log Z$. In exponential-family coordinates the same function is $\psi(\boldsymbol{\theta})=\log Z(-\boldsymbol{\theta})$. Its first derivative is the mean of $T$. Differentiating again will give $\mathrm{Cov}[T]$, but we derive it after the entropy form.}
+
+\blocktime{14}{$H=\psi-\theta\cdot\eta$; Fisher / natural gradient; NN deltas}
 
 \include{_information/includes/exponential-family-entropy-fisher.md}
 
@@ -321,6 +342,8 @@ $$
 * No-go: processing cannot create $I$
 * Week 7: state Shannon $R\le C$ and DPI if unread; GRT overview; goal measure
 }
+
+\blocktime{2}{GRT pointer for Worksheet 4}
 
 \subsection{Good Regulator}
 

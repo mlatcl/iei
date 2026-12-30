@@ -64,7 +64,16 @@ reading:
 }
 
 \newslide{Time Plan}
-\notes{**Time plan (as delivered 13 October 2026).** Clocks from the Panopto SRT (recording 00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Speech from 10:04; this session ran to 12:00. Maxwell / Landauer / no-go are previews of later weeks, spoken in the first hour. Probability, Socrates, and the energy seed follow the break. Daniel Bernoulli is a pointer, not Hydrodynamica.}
+
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{**Time plan (for 2027).**}
+
+\timeplan
+
+\notes{
+**Time plan (as delivered 13 October 2026).** Clocks from the Panopto SRT (recording 00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Speech from 10:04; this session ran to 12:00. Maxwell / Landauer / no-go are previews of later weeks, spoken in the first hour. Probability, Socrates, and the energy seed follow the break. Daniel Bernoulli is a pointer, not Hydrodynamica.
 
 | Clock | Block |
 |------:|-------|
@@ -77,7 +86,9 @@ reading:
 | 11:30–11:47 | Textbooks aside; Socratic worksheets and LLM habit |
 | 11:47–11:58 | Energy seed; Boltzmann $p_i \propto e^{-\beta E_i}$ |
 | 11:58–12:00 | Daniel Bernoulli pointer; Worksheet 1 / Quiz 1 (past five-to) |
+}
 
+\blocktime{15}{Course mechanics; questions list; course site}
 
 \subsection{Course Mechanics}
 
@@ -105,13 +116,23 @@ reading:
 
 \include{_iei/includes/iei-notebook-setup.md}
 \include{includes/week1-atomic-human-shown.md}
+\blocktime{9}{Perpetual motion and superintelligence}
+
 \include{_information/includes/perpetual-motion-superintelligence-analogy.md}
+\blocktime{20}{Preview: Maxwell's demon, Landauer, no-go versus mechanism}
+
 \include{includes/week1-maxwell-landauer-preview.md}
 \include{includes/week1-nogo-preview.md}
+\blocktime{8}{Laplace's demon and gremlin; Jaynes as a pointer}
+
 \include{_physics/includes/laplace-portrait.md}
 \include{_physics/includes/laplaces-determinism.md}
 \include{_physics/includes/laplaces-gremlin.md}
 \include{includes/week1-jaynes-preview.md}
+
+\blocktime{7}{Break}
+
+\blocktime{23}{Probability review: product/sum/Bayes; named distributions}
 
 \include{_ml/includes/probability-review-compact.md}
 
@@ -120,6 +141,8 @@ reading:
 \include{_ml/includes/common-distributions-review.md}
 
 \notes{Colour, not examinable beyond recognising the families. Football scores are a rough Poisson; top-flight averages are nearer $1.3$--$1.6$ goals per team per match, not one. De Moivre used the Gaussian as a binomial approximation; Laplace used the same quadratic in what we would now call a Laplace approximation, expanding a log posterior about its mode. Gauss fitted Ceres in 1801; the normal-law derivation, which acknowledges Laplace's evaluation of the Gaussian integral, is in *Theoria Motus* (1809). Heights are a standard story and an invalid support, because a Gaussian puts mass on negative height. The velocities of air, to the extent the gas is ideal, are Gaussian --- that is the Maxwell--Boltzmann distribution on the Cartesian components, with temperature setting the variance. The cosmic microwave background is another Gaussian that people have spent a great deal of money testing for non-Gaussianity (Planck).}
+
+\blocktime{15}{Textbooks aside; Socratic worksheets and LLM habit}
 
 \include{includes/week1-textbooks-aside.md}
 
@@ -196,6 +219,8 @@ So in other words we are asking you to take on the role of Socrates in these con
 }
 
 
+\blocktime{11}{Energy seed; Boltzmann $p_i \propto e^{-\beta E_i}$}
+
 \include{_ml/includes/energy-in-machine-learning.md}
 
 \subsection{Boltzmann Seed}
@@ -226,6 +251,8 @@ So in other words we are asking you to take on the role of Socrates in these con
 # Live check: boltzmann([0, 1], 1.0) -> about (0.731, 0.269)}
 
 \speakernotes{Optional live check. Deep dive, free-energy plots, and HMC are lecture 3.}
+
+\blocktime{2}{Daniel Bernoulli pointer; Worksheet 1 / Quiz 1}
 
 \include{_physics/includes/daniel-bernoulli-portrait.md}
 

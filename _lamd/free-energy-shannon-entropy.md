@@ -59,6 +59,15 @@ reading:
 * Clausius after Helmholtz; Shannon / Jaynes / Wiener as a preview
 }
 
+\sessionstart{10:05}
+\sessionlength{110}
+
+\notes{
+**Time plan (for 2027).**
+
+\timeplan
+}
+
 \notes{
 **Time plan (as delivered 27 October 2026).** Clocks from the Panopto SRT (recording 00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Speech from 10:04; this session ran to about 11:58. Helmholtz on the board is the key result. Shannon / Jaynes / Wiener and Maxwell's demon as coarse-graining are previews of later weeks. MacKay / entropy game stay in the file; they were not given.
 
@@ -85,7 +94,13 @@ The include order below is still Black $\to$ \ldots $\to$ Helmholtz. The informa
 
 }
 
+\blocktime{5}{Laptops away; plan for the session}
+
+\blocktime{24}{Quiz 1 and Worksheet 1 feedback; Worksheet 2}
+
 \include{includes/week3-homework-debrief.md}
+
+\blocktime{4}{The story of the lecture}
 
 \subsection{From Heat to Helmholtz}
 
@@ -113,12 +128,20 @@ where $U=\expSamp{E}$ is inner energy, $F$ is Helmholtz free energy, $T$ is temp
 
 \include{_iei/includes/iei-notebook-setup.md}
 
+\blocktime{8}{Joseph Black: latent heat; Watt; calorimeter}
+
 \include{_physics/includes/joseph-black-calorimeter.md}
+\blocktime{8}{Carnot: mill, caloric, Clapeyron, cholera}
+
 \include{_physics/includes/sadi-carnot-caloric.md}
+\blocktime{12}{Rumford; air thermometer; Thomson 1848; Joule and the contradiction}
+
 \include{_physics/includes/count-rumford-cannon.md}
 \include{_physics/includes/fahrenheit-celsius-air-thermometer.md}
 \include{_physics/includes/kelvin-absolute-scale.md}
 \include{_physics/includes/joule-mechanical-equivalent.md}
+\blocktime{8}{Break}
+
 \include{_physics/includes/clausius-carnot-second-law.md}
 \include{_physics/includes/kelvin-dynamical-theory.md}
 
@@ -132,11 +155,17 @@ where $U=\expSamp{E}$ is inner energy, $F$ is Helmholtz free energy, $T$ is temp
 \include{_physics/includes/gibbs-distribution.md}
 \include{_physics/includes/coldness-and-temperature.md}
 
+\blocktime{31}{Helmholtz on the visualiser; questions ($T$--$S$ square; four-stroke)}
+
 \include{_physics/includes/free-energy-decomposition.md}
 \include{includes/week3-helmholtz-as-taught.md}
 \include{_physics/includes/carnot-ts-cycle.md}
 
 \include{_physics/includes/free-energy-entropy-two-sides.md}
+
+\blocktime{6}{Clausius; Maxwell--Boltzmann pointer}
+
+\blocktime{4}{Preview: Shannon / Jaynes / Wiener; class test next week}
 
 \include{includes/week3-shannon-wiener-preview.md}
 
