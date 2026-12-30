@@ -69,18 +69,20 @@ reading:
 }
 
 \notes{
-**Time plan (as delivered 17 November 2026).** Clocks from the Whisper SRT on the Panopto capture (00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Quiz 3 quiet ran to ~10:32. Shannon capacity and DPI were not walked. Path length of $G$ is not today's object. Full GRT diagrams wait for Week 7.
+**Time plan (as delivered 17 November 2026).** Clocks from the Whisper SRT on the Panopto capture (00:00 ≈ 10:00). The slot is 10:05--11:55 (110 minutes, not 120). Quiz 3 ran to ~10:16. Shannon capacity and DPI were not walked. Path length of $G$ is not today's object. Full GRT diagrams wait for Week 7.
 
 | Clock | Block |
 |------:|-------|
-| 10:05--10:32 | Quiz 3 (paper); collect Worksheet 3; release Worksheet 4 |
-| 10:32--10:34 | Maxwell-speed / high-d ring aside |
+| 10:05--10:16 | Quiz 3 (paper); collect Worksheet 3; release Worksheet 4 |
+| 10:16--10:22 | Worksheet 4: general intelligence; Good Regulator versus reinforcement learning |
+| 10:22--10:26 | Q\&A: why MaxEnt needs no $p_i \geq 0$ constraint |
+| 10:26--10:34 | Maxwell speed: rings, shells and high dimensions |
 | 10:34--11:00 | Exp family: $\theta=-\lambda$; $\psi=\log Z$ as CGF; cumulants |
 | 11:00--11:05 | MaxEnt property Q\&A; break called |
 | 11:05--11:15 | Break |
 | 11:15--11:42 | Base measure (Poisson / binomial); Bernoulli; Gaussian natural params |
 | 11:42--11:56 | $H=\psi-\theta\cdot\eta$; Fisher / natural gradient; NN deltas |
-| 11:56--11:58 | GRT pointer for Worksheet 4 only |
+| 11:56--11:58 | GRT pointer for Worksheet 4 |
 }
 
 \include{includes/week6-as-taught.md}
@@ -336,7 +338,7 @@ $$
 
 \subsection{After This Lecture}
 
-\notes{Quiz 3 opened the session (quiet until ~10:32), before the exponential family and Fisher geometry were developed. Worksheet 4 was released so Exchange 1 could begin before any GRT material (due 1 December, before Quiz 4). It is a Skepticus dialogue on GRT and general intelligence, not the parked notebook brief. As taught, Shannon capacity and DPI were not walked; the Good Regulator was a two-minute close (entropy of $Z$; Ashby), not the $D,S,A,Z$ diagrams. Week 7 (*Good Regulator, Goals, and Channels*) takes the assessed spine: unmarked W3 review; GRT overview; goal measure via Radon--Nikodym; Shannon $R\le C$ and DPI as statement/moral. Multi-information depth, DPI board proof, and IB stay notes overflow. Week 8 after Quiz 4 / W4 is unassessed: short classical limits synthesis, then protected no-barber $\to$ von Neumann / quantum motivation, then course close.}
+\notes{Quiz 3 opened the session (until ~10:16), before Worksheet 4 was introduced and the exponential family and Fisher geometry were developed. Worksheet 4 was released so Exchange 1 could begin before any GRT material (due 1 December, before Quiz 4). It is a Skepticus dialogue on GRT and general intelligence, not the parked notebook brief. As taught, Shannon capacity and DPI were not walked; the Good Regulator was introduced in words with Worksheet 4 and returned in a two-minute close (entropy of $Z$; Ashby), not the $D,S,A,Z$ diagrams. Week 7 (*Good Regulator, Goals, and Channels*) takes the assessed spine: unmarked W3 review; GRT overview; goal measure via Radon--Nikodym; Shannon $R\le C$ and DPI as statement/moral. Multi-information depth, DPI board proof, and IB stay notes overflow. Week 8 after Quiz 4 / W4 is unassessed: short classical limits synthesis, then protected no-barber $\to$ von Neumann / quantum motivation, then course close.}
 
 \slidesincremental{
 * Worksheet 4 out (dialogue; Exchange 1 before GRT); due 1 December before Quiz 4
