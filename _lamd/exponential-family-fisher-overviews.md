@@ -62,8 +62,8 @@ reading:
 
 \slidesincremental{
 * Quiz 3 (ten minutes); collect Worksheet 3; release Worksheet 4
-* Exponential family: $\theta=-\lambda$; Week 1 families in $(\theta,\psi)$ form
-* $\psi(\boldsymbol{\theta})=\log Z$; entropy $H=\psi-\theta\cdot\eta$ (when $h_0=1$)
+* Exponential family: $\theta=-\lambda$; $\psi(\boldsymbol{\theta})=\log Z$
+* Week 1 families in $(\theta,\psi)$ form; entropy $H=\psi-\theta\cdot\eta$ (when $h_0=1$)
 * Fisher from the score: $G=\mathrm{Cov}[T]=\nabla^2\psi$; $I\neq H$
 * Shannon: $R\le C$; DPI; Good Regulator overview ($D,S,A,Z$)
 }
