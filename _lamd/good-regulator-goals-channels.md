@@ -137,7 +137,7 @@ reading:
 
 \subsection{Goals as Radon--Nikodym}
 
-\blocktime{6}{Goal measure; Radon--Nikodym; quadratic reward as Gaussian measure}
+\blocktime{14}{Goal measure; Radon--Nikodym; quadratic reward as Gaussian measure; coarse-graining reading of reward}
 
 \newslide{The Measure of Success}
 
