@@ -210,7 +210,7 @@ So in other words we are asking you to take on the role of Socrates in these con
 * Then a short **handwritten** reflection (print the proforma; scan to PDF)
 }
 
-\notes{Each worksheet is marked with 5 points for curiosity, 5 for skepticism, and 5 points for the reflection; the four worksheets together are 15\% of the module. See the [Assessment](https://mlatcl.github.io/iei/assessment.html) page. Worksheet 1 uses a markdown dialogue template (YAML records CRSid, model, and interface) and a separate handwritten reflection proforma. Moodle upload names follow the departmental pattern `L172_<CRSid>_worksheet1_dialogue.md` and `L172_<CRSid>_worksheet1_reflection.pdf`. Use your CRSid in the YAML and on the proforma; do not write your full name.}
+\notes{Each worksheet is marked with 5 points for curiosity, 5 for skepticism, and 5 points for the reflection; the four worksheets together are 15\% of the module. See the [Assessment](https://mlatcl.github.io/iei/assessment/) page. Worksheet 1 uses a markdown dialogue template (YAML records CRSid, model, and interface) and a separate handwritten reflection proforma. Moodle upload names follow the departmental pattern `L172_<CRSid>_worksheet1_dialogue.md` and `L172_<CRSid>_worksheet1_reflection.pdf`. Use your CRSid in the YAML and on the proforma; do not write your full name.}
 
 \slidesincremental{
 * Templates: assessments/handouts/ (dialogue.md + reflection proforma)
