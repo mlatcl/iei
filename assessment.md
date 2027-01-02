@@ -1,9 +1,9 @@
-<!-- VIBECOURSE-GENERATED: run `./vc generate-site` to update -->
 ---
-layout: page
+layout: lecture-home
 title: Assessment
 permalink: /assessment/
 ---
+<!-- VIBECOURSE-GENERATED: run `./vc generate-site` to update -->
 
 ## Overview
 
