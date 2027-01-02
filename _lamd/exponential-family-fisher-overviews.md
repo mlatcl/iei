@@ -176,7 +176,7 @@ where $h_0(x)=\mathbf{1}[x\in\mathcal{X}]$ (one on allowed labels, zero elsewher
 
 \notes{A probability is always a density with respect to some reference measure $\mu$: the Radon--Nikodym derivative ${\mathrm{d}}P/{\mathrm{d}}\mu$. Every entropy-like quantity in the course is the same expression,
 \begin{align}
-H_\mu(P)=-\int\log\frac{{\mathrm{d}}P}{{\mathrm{d}}\mu}\,{\mathrm{d}}P,
+H_\mu(P)=-\int\log\frac{\mathrm{d}P}{\mathrm{d}\mu}\,{\mathrm{d}}P,
 \end{align}
 with a different $\mu$ each time. Lecture 4 already said that choosing a discretisation is choosing a measure; the counting measure $\#$ is the case so natural that nobody notices the choice has been made.
 
@@ -192,7 +192,7 @@ The same template covers the continuous and relative cases. Lebesgue measure $\l
 
 KL divergence uses a probability $Q$ as reference,
 \begin{align}
-\mathrm{KL}(P\|Q)=\int\log\frac{{\mathrm{d}}P}{{\mathrm{d}}Q}\,{\mathrm{d}}P,
+\mathrm{KL}(P\|Q)=\int\log\frac{\mathrm{d}P}{\mathrm{d}Q}\,{\mathrm{d}}P,
 \end{align}
 provided $P$ is absolutely continuous with respect to $Q$ ($P\ll Q$). If $P$ puts mass anywhere $Q$ does not, the Radon--Nikodym derivative fails and $\mathrm{KL}(P\|Q)=+\infty$. When both densities are written against a common base $\mu$, the ratio of densities cancels $\mu$, which is why KL (and mutual information) has no $-\log\Delta$ divergence and is unchanged when the same invertible map is applied to both arguments.
 
